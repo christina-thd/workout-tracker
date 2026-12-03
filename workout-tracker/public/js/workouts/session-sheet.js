@@ -2,7 +2,7 @@
 import { sendAction } from '../shared/api.js';
 import { $, closest, escapeHtml, numberValue } from '../shared/dom.js';
 import { currencySymbol, duration } from '../shared/format.js';
-import { hasWatch, sportOf, tracks } from '../shared/sports.js';
+import { hasWatch, needsTime, sportOf, tracks } from '../shared/sports.js';
 import { byNewest } from '../shared/stats.js';
 import {
   DEFAULT_FEEL, DURATIONS, FEELS, isDate, localDate, MAX_INJURY_DAYS, MAX_MINUTES, WATCH_LIMITS, ZONES,
@@ -83,7 +83,9 @@ export function createSessionSheet({ getPeople, getSessions, getCurrency }) {
   $('sessionDurations').addEventListener('click', (e) => {
     const chip = closest(e, '[data-minutes]');
     if (!chip) return;
-    minutes.value = chip.dataset.minutes;
+    // optional time: tapping the picked one again clears it
+    const again = minutes.value === chip.dataset.minutes && !needsTime(sport);
+    minutes.value = again ? '' : chip.dataset.minutes;
     minutes.classList.remove('invalid');
     renderDurations();
   });
@@ -144,9 +146,8 @@ export function createSessionSheet({ getPeople, getSessions, getCurrency }) {
   function collect() {
     for (const el of form.querySelectorAll('.invalid')) el.classList.remove('invalid');
     if (!isDate(date.value)) return showError('Pick the day of the session.', date), null;
-    const timed = tracks(sport, 'time');
-    const mins = timed ? numberValue(minutes) : null;
-    if (timed && !(Number.isInteger(mins) && mins >= 1 && mins <= MAX_MINUTES)) {
+    const mins = tracks(sport, 'time') ? numberValue(minutes) : null;
+    if ((mins != null || needsTime(sport)) && !(Number.isInteger(mins) && mins >= 1 && mins <= MAX_MINUTES)) {
       return showError('How long was it, in minutes?', minutes), null;
     }
     const money = tracks(sport, 'cost') ? numberValue(cost) : null;
@@ -285,7 +286,11 @@ export function createSessionSheet({ getPeople, getSessions, getCurrency }) {
 
       date.value = session?.date ?? today;
       date.max = localDate(Date.now() + 366 * 86_400_000);
-      minutes.value = String(session?.minutes ?? last?.minutes ?? sport.defaultMinutes ?? 90);
+      // optional time starts empty on a new session; asked for, it starts as long as the last one
+      const start = session ? session.minutes : needsTime(sport) ? last?.minutes ?? sport.defaultMinutes ?? 90 : null;
+      minutes.value = start == null ? '' : String(start);
+      minutes.required = needsTime(sport);
+      $('sessionMinutesLabel').textContent = needsTime(sport) ? 'Minutes' : 'Minutes (optional)';
       feel = session?.feel ?? DEFAULT_FEEL;
       cost.value = session?.cost == null ? '' : String(session.cost);
       avgHr.value = session?.avgHr == null ? '' : String(session.avgHr);

@@ -103,10 +103,13 @@ describe('sessions', () => {
     }
   });
 
-  test('a workout keeps no minutes, feel or cost, and needs no minutes', () => {
+  test('a workout keeps no feel or cost, and its minutes only if given', () => {
     act({ type: 'addSession', personId, sport: 'workout', date: '2026-11-10', feel: 'intense', cost: 5, details: { focus: 'torso' } });
-    const [s] = state.sessions;
+    act({ type: 'addSession', personId, sport: 'workout', date: '2026-11-11', minutes: 45 });
+    const [s, timed] = state.sessions;
     assert.deepEqual([s.minutes, s.feel, s.cost, s.details.focus], [null, null, null, 'torso']);
+    assert.equal(timed.minutes, 45);
+    assert.throws(() => act({ type: 'addSession', personId, sport: 'workout', date: '2026-11-11', minutes: 0 }), ActionError);
   });
 
   test('bad values are refused and nothing changes', () => {

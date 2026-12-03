@@ -10,12 +10,15 @@
  * @typedef {BaseField & { kind: 'pick', list: 'players' | 'clubs' | 'places', count?: number, partner?: boolean }} PickField
  * @typedef {BaseField & { kind: 'score', sets: number, maxSets: number }} ScoreField
  * @typedef {ChoiceField | PickField | ScoreField} Field
- * @typedef {{ time?: boolean, feel?: boolean, cost?: boolean, watch?: boolean }} Tracks
+ * @typedef {{ time?: boolean | 'optional', feel?: boolean, cost?: boolean, watch?: boolean }} Tracks
+ *   time 'optional': a session may leave its minutes out
  * @typedef {{ id: string, name: string, emoji: string, image?: string, fields: readonly Field[],
- *   gear: readonly Option[], tracks?: Tracks, durations?: readonly number[], defaultMinutes?: number }} Sport
+ *   gear: readonly Option[], tracks?: Tracks, insights?: boolean, durations?: readonly number[],
+ *   defaultMinutes?: number }} Sport
  *   image: an icon of its own (relative to public/), for a sport Unicode has no emoji for; emoji is the text fallback;
  *   tracks: which fields every session has this sport leaves out (false): its duration, how it felt, its cost, the
- *   smartwatch numbers; gear: [] for none (no Gear tab); durations: its quick picks, in minutes (default DURATIONS);
+ *   smartwatch numbers; gear: [] for none (no Gear tab); insights: false for no Insights tab;
+ *   durations: its quick picks, in minutes (default DURATIONS);
  *   defaultMinutes: a first session's length (default 90)
  * @typedef {Record<string, string | string[]>} Details
  */
@@ -134,6 +137,7 @@ export const SPORTS = Object.freeze([
     name: 'Basketball',
     emoji: '🏀',
     tracks: { cost: false },
+    insights: false,
     fields: [
       {
         key: 'type', label: 'Session', kind: 'choice', default: 'practice',
@@ -158,6 +162,7 @@ export const SPORTS = Object.freeze([
     name: 'Snowboard',
     emoji: '🏂',
     tracks: { watch: false },
+    insights: false,
     durations: [120, 180, 240, 360],
     defaultMinutes: 240,
     fields: [
@@ -176,12 +181,13 @@ export const SPORTS = Object.freeze([
     ],
   },
   {
-    // just that you trained, and what
+    // that you trained, what, and how long if you like
     id: 'workout',
     name: 'Workout',
     emoji: '🏋️',
     image: 'img/sports/workout.svg',
-    tracks: { time: false, feel: false, cost: false, watch: false },
+    tracks: { time: 'optional', feel: false, cost: false, watch: false },
+    durations: [30, 45, 60, 90],
     fields: [
       {
         key: 'focus', label: 'Focus', kind: 'choice', default: 'legs',
@@ -222,6 +228,12 @@ export const scoreField = (sport) => sport?.fields.find((f) => f.kind === 'score
 export const tracks = (sport, what) => sport?.tracks?.[what] !== false;
 
 export const hasWatch = (sport) => tracks(sport, 'watch');
+
+/** Whether every session of the sport has its minutes (time tracked and not optional). */
+export const needsTime = (sport) => tracks(sport, 'time') && sport?.tracks?.time !== 'optional';
+
+/** Whether the sport has an Insights tab (all do unless `insights` is false). */
+export const hasInsights = (sport) => sport?.insights !== false;
 
 /** The teammate field, if the sport has one (padel; tennis doubles). */
 export const partnerField = (sport) => sport?.fields.find((f) => f.kind === 'pick' && f.partner) ?? null;

@@ -295,6 +295,21 @@ body.offline .offline-badge { display: inline-flex; margin-left: auto; }
 .bar-value { font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .bar-count { color: var(--faint); font-weight: 500; }
 
+/* insights tab: a card per tip, its icon colored by tone */
+.insights { display: flex; flex-direction: column; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.insight { display: flex; align-items: flex-start; gap: 12px; padding: 13px 14px; border-radius: var(--radius); border: 1px solid var(--line); background: var(--surface); }
+.insight-icon { display: grid; place-items: center; flex: none; width: 32px; height: 32px; border-radius: 10px; background: var(--surface-3); }
+.insight-icon svg.icon { width: 17px; height: 17px; }
+.insight.good .insight-icon { color: var(--accent-light); }
+.insight.rest .insight-icon { color: var(--warn); }
+.insight.habit .insight-icon { color: var(--series-1); }
+.insight-main { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.insight-title { font-size: 14px; font-weight: 600; }
+.insight-text { color: var(--muted); font-size: 13px; }
+@media (min-width: 900px) {
+  .insights { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
 .injuries { margin: -4px 0; padding: 0; list-style: none; }
 .injuries li + li { border-top: 1px solid var(--grid); }
 .injury { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 52px; padding: 6px 0; text-align: left; }

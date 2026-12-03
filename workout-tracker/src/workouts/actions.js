@@ -1,5 +1,5 @@
 import {
-  cleanDetails, cleanName, hasWatch, LIST_IDS, MAX_LIST_SIZE, sportOf, SPORT_IDS, tracks,
+  cleanDetails, cleanName, hasWatch, LIST_IDS, MAX_LIST_SIZE, needsTime, sportOf, SPORT_IDS, tracks,
 } from '../../public/js/shared/sports.js';
 import {
   cleanZones, DEFAULT_FEEL, FEEL_IDS, isDate, isEmoji, MAX_COST, MAX_INJURY, MAX_INJURY_DAYS, MAX_ITEM, MAX_MINUTES, MAX_NAME, MAX_NOTE, MAX_PEOPLE,
@@ -95,7 +95,7 @@ function sessionFields(sport, input) {
   if (!hasWatch(sport)) input = { ...input, avgHr: null, maxHr: null, calories: null, zones: null };
   const fields = {
     date: date(input.date),
-    minutes: tracks(sport, 'time') ? whole(input.minutes, 'minutes', 1, MAX_MINUTES, { optional: false }) : null,
+    minutes: tracks(sport, 'time') ? whole(input.minutes, 'minutes', 1, MAX_MINUTES, { optional: !needsTime(sport) }) : null,
     feel: tracks(sport, 'feel') ? feel(input.feel) : null,
     cost: tracks(sport, 'cost') ? money(input.cost) : null,
     avgHr: whole(input.avgHr, 'average heart rate', WATCH_LIMITS.avgHr.min, WATCH_LIMITS.avgHr.max),

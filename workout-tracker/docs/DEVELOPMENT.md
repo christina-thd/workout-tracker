@@ -51,7 +51,8 @@ public/                   browser (plain ES modules, no build step)
                           three screens (home → a user's sports → a sport's dashboard), wires the parts
   js/shared/              used by the server too: workouts.js (users, feels, limits, dates, emoji), sports.js
                           (every sport: its fields, gear and lists; scores); page only: stats.js (ranges, totals,
-                          chart series), format.js, api, dom, storage
+                          chart series), insights.js (the Insights tab's tips, one rule each), format.js, api, dom,
+                          storage
   js/ui/                  reusable pieces (as in the other add-ons): back (phone back button), sheet (bottom
                           sheets, swipe to close), emoji-picker, confirm (type "delete"), viewport, toast, icons;
                           emoji (Twemoji images, the same on every device), menu (the app's own dropdowns: a list,

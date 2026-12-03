@@ -30,15 +30,15 @@ workout-tracker/                   Home Assistant add-on containing the app
 │   └── js/
 │       ├── app.js                 entry: latest view, who and what you're looking at, the three screens, wiring
 │       ├── shared/  workouts.js (people, feels, limits, dates, emoji) and sports.js (sports, their fields and gear,
-│       │            lists, scores): used by the server too; stats.js (ranges, totals, chart series), format, api,
-│       │            dom, storage
+│       │            lists, scores): used by the server too; stats.js (ranges, totals, chart series), insights.js
+│       │            (tips from the stats), format, api, dom, storage
 │       ├── ui/      back, sheet, discard, emoji (Twemoji), emoji-picker, menu (dropdowns), tap-twice, confirm,
 │       │            viewport, toast, icons
 │       └── workouts/ home (who's this?), person-sheet, person-chip, sports-sheet, sports-view, lists-sheet (players and clubs), dashboard
-│                    (tabs, Stats), charts, session-list, gear-list, rows, session-sheet, sport-fields,
-│                    purchase-sheet
+│                    (tabs, Stats), charts, session-list, session-view, gear-list, insights-view, rows,
+│                    session-sheet, sport-fields, purchase-sheet
 ├── test/                          automated tests (Node's built-in runner, no extra deps):
-│                                  actions, state, sports, stats, store, http, tls, addon packaging (fixtures/: test
+│                                  actions, state, sports, stats, insights, store, http, tls, addon packaging (fixtures/: test
 │                                  certificate)
 └── docs/
     ├── DEVELOPMENT.md             dev setup, architecture, adding a sport, releasing, local Docker test

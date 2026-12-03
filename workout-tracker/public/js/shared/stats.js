@@ -145,6 +145,7 @@ export function summarize(sessions, resultKey = null, purchases = []) {
   return {
     count: sessions.length,
     minutes: sessions.reduce((sum, s) => sum + (s.minutes ?? 0), 0),
+    timedCount: sessions.filter((s) => s.minutes != null).length, // time can be optional (a workout)
     cost: cents(costs.reduce((sum, s) => sum + s.cost, 0)),
     costCount: costs.length,
     gear: cents(purchases.reduce((sum, p) => sum + p.cost, 0)),

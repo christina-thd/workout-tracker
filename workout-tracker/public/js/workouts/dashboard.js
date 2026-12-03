@@ -1,23 +1,27 @@
-// A person's dashboard for one sport: Stats, Sessions and Gear tabs.
+// A person's dashboard for one sport: Stats, Sessions, Gear and Insights tabs.
 import { $, closest, escapeHtml } from '../shared/dom.js';
 import { compact, dayLabel, daysOff, duration, hours, money, plural } from '../shared/format.js';
-import { hasWatch, partnerField, resultField, tracks } from '../shared/sports.js';
+import { hasInsights, hasWatch, needsTime, partnerField, resultField, tracks } from '../shared/sports.js';
 import { bucketize, feelMix, heartRates, injured, inRange, partnerRecords, RANGES, summarize, weekStreak, zoneMix } from '../shared/stats.js';
 import { INJURY_EMOJI } from '../shared/workouts.js';
 import { emoji, sportIcon } from '../ui/emoji.js';
 import { icon } from '../ui/icons.js';
 import { columnChart, legend, lineChart, splitBar, wireTooltips } from './charts.js';
 import { renderGear } from './gear-list.js';
+import { renderInsights } from './insights-view.js';
 import { renderSessions, sessionTitle } from './session-list.js';
 
 /** @typedef {import('../shared/workouts.js').Session} Session */
 /** @typedef {import('../shared/workouts.js').Purchase} Purchase */
 /** @typedef {import('../shared/sports.js').Sport} Sport */
 
-export const TABS = Object.freeze(['stats', 'sessions', 'gear']);
+export const TABS = Object.freeze(['stats', 'sessions', 'gear', 'insights']);
 
-/** The tab to show: Stats instead of Gear for a sport without gear (a workout). */
-export const tabFor = (sport, tab) => (tab === 'gear' && !sport.gear.length ? 'stats' : tab);
+/** Whether the sport has this tab: Gear needs gear kinds, Insights can be turned off (sports.js). */
+const hasTab = (sport, tab) => (tab === 'gear' ? sport.gear.length > 0 : tab === 'insights' ? hasInsights(sport) : true);
+
+/** The tab to show: Stats instead of one the sport doesn't have (a workout's Gear, basketball's Insights). */
+export const tabFor = (sport, tab) => (hasTab(sport, tab) ? tab : 'stats');
 
 // chart colors are CSS tokens, resolved by the browser when drawn (reading them up front can run before the
 // stylesheet has loaded, e.g. on iPhone, and leave every chart black)
@@ -93,7 +97,7 @@ export function renderDashboard({ sport, tab, sessions, purchases, range, today,
   $('sportButton').innerHTML = `${icon('back')}${sportIcon(sport)}<span>${escapeHtml(sport.name)}</span>`;
   for (const button of $('viewTabs').querySelectorAll('[data-tab]')) {
     if (!(button instanceof HTMLElement)) continue;
-    button.hidden = button.dataset.tab === 'gear' && !sport.gear.length;
+    button.hidden = !hasTab(sport, button.dataset.tab);
     button.classList.toggle('selected', button.dataset.tab === tab);
     button.setAttribute('aria-selected', String(button.dataset.tab === tab));
   }
@@ -104,6 +108,7 @@ export function renderDashboard({ sport, tab, sessions, purchases, range, today,
 
   if (tab === 'sessions') return renderSessions({ sport, sessions, today });
   if (tab === 'gear') return renderGear({ sport, purchases, today, currency });
+  if (tab === 'insights') return renderInsights({ sport, sessions, today });
   renderStats({ sport, sessions, purchases, range, today, currency });
 }
 
@@ -121,12 +126,13 @@ function renderStats({ sport, sessions, purchases, range, today, currency }) {
   // ----- tiles -----
   const streak = weekStreak(sessions, today);
   const spent = sum.cost + sum.gear;
-  // what the sport tracks decides the tiles and charts (a workout: just sessions and the streak)
-  const timed = tracks(sport, 'time');
+  // what the sport tracks decides the tiles and charts (a workout: sessions, the streak, and its time if logged)
+  const timed = needsTime(sport);
   const costs = tracks(sport, 'cost') || sport.gear.length > 0;
   const tiles = [tile('Sessions', 'calendar', String(sum.count), perRange)];
-  if (timed) {
-    tiles.push(tile('Time played', 'clock', sum.count ? duration(sum.minutes) : '0h', sum.count ? `${duration(sum.minutes / sum.count)} a session` : perRange));
+  if (tracks(sport, 'time')) {
+    tiles.push(tile(timed ? 'Time played' : 'Time', 'clock', sum.timedCount ? duration(sum.minutes) : '0h',
+      sum.timedCount ? `${duration(sum.minutes / sum.timedCount)} a session` : perRange));
   }
   if (costs) {
     tiles.push(tile('Spent', 'coin', money(Math.round(spent * 100) / 100, currency),

@@ -74,10 +74,24 @@ Pick the range: **Month** (the last 5 weeks), **3 months**, **Year** or **All**.
 - **Time played** and **Spending:** a bar per week (Month, 3 months) or per month (Year, All; per year after two
   years). Spending stacks what sessions cost and what gear cost.
 - **How it felt:** how your sessions split up.
+- **Heart-rate zones:** time in each zone, once your sessions have them (smartwatch sports).
+- **Injuries:** your latest, with the days they kept you off; tap one to open its session. Only when there are some.
 - **Heart rate:** average and max, session by session.
 
 Sports can add their own (see [Sports](#sports)). Point at a bar or a point (or tap it on a phone) to see its numbers.
 The sessions themselves are on the **Sessions** tab, newest first, by month.
+
+## Insights
+
+The **Insights** tab has short tips from your own sessions, worked out in the add-on itself:
+
+- **Best partner** and **where you win** (court, surface or club), once you have 5 matches in each to compare.
+- **Time for an easy one** after 3 hard sessions in a row, and a note on **injuries** when there are 2 in 30 days.
+- **Keep your streak going** when this week has no session yet, **more or less play** than the 30 days before, and
+  whether your **heart-rate zones** are almost all easy or mostly hard.
+
+A tip only shows when your data backs it up, so a new sport starts with none. Basketball and snowboard have no
+Insights tab.
 
 ## Sports
 
@@ -153,10 +167,11 @@ and a first session starts at 4h.
 ### Workout
 
 The simplest: just that you trained, and what. A workout is the **Date**, its **Focus** (🦵 Legs, the default,
-💪 Arms or 🏋️ Torso) and notes. No minutes, cost, how it felt or smartwatch, and no Gear tab.
+💪 Arms or 🏋️ Torso) and notes, and **Minutes** if you want them (**30m**, **45m**, **1h** and **1h 30m** fill it in;
+tap the picked one again to clear it). No cost, how it felt or smartwatch, and no Gear tab.
 
-**Stats.** The **Sessions** and **Streak** tiles, and a **Sessions** chart: how many workouts per week (Month,
-3 months) or per month (Year, All).
+**Stats.** The **Sessions**, **Time** (from the workouts that have it) and **Streak** tiles, and a **Sessions** chart:
+how many workouts per week (Month, 3 months) or per month (Year, All).
 
 ## Phone and PC
 
