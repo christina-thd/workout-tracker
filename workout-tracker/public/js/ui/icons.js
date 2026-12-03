@@ -27,7 +27,7 @@ const PATHS = {
   edit: '<path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z"/><path d="m13.5 6.5 4 4"/>',
   close: '<path d="M6 6l12 12M18 6 6 18"/>',
   // sports
-  padel: '<g transform="rotate(40 12 12)"><path d="M12 1.8c4.2 0 6.2 2.8 6.2 6.6 0 4-2.8 7.2-6.2 7.2s-6.2-3.2-6.2-7.2c0-3.8 2-6.6 6.2-6.6z" fill="currentColor" fill-opacity=".25"/><path d="M10 15.2 12 18l2-2.8M12 18v4.5"/><path d="M10 6h.01M14 6h.01M8.8 9h.01M12 9h.01M15.2 9h.01M10 12h.01M14 12h.01" stroke-width="2.2"/></g>',
+  padel: '<g transform="rotate(40 12 12)"><path d="M12 1.8c4.2 0 6.2 2.8 6.2 6.6 0 4-2.8 7.2-6.2 7.2s-6.2-3.2-6.2-7.2c0-3.8 2-6.6 6.2-6.6z" fill="currentColor" fill-opacity=".25"/><path d="M10 15.2 12 18l2-2.8"/><path d="M12 18.6v2.6" stroke-width="3.4"/><path d="M10 6h.01M14 6h.01M8.8 9h.01M12 9h.01M15.2 9h.01M10 12h.01M14 12h.01" stroke-width="2.2"/></g>',
   tennis: '<circle cx="12" cy="12" r="8.5"/><path d="M6 5.8c2.4 3.4 2.4 9 0 12.4M18 5.8c-2.4 3.4-2.4 9 0 12.4"/>',
   basketball: '<circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17M3.5 12h17M6 6c2.6 3.3 2.6 8.7 0 12M18 6c-2.6 3.3-2.6 8.7 0 12"/>',
   snowboard: '<circle cx="14.6" cy="3.9" r="1.9" fill="currentColor" fill-opacity=".25"/><path d="M13.6 6.6 11.4 11M7.5 7.8l5.4.8 4.6 2.4M11.4 11l2.8 2.4-.8 3.3M11.4 11l-2.6 2.6.2 4"/><path d="M3.5 19.6 20.5 15.4" stroke-width="3"/><path d="M4.5 2.8v2.6M3.4 3.4l2.2 1.4M3.4 4.8l2.2-1.4M20 5.2v2.6M18.9 5.8l2.2 1.4M18.9 7.2l2.2-1.4" stroke-width="1.2"/>',
