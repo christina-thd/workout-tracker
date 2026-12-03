@@ -2,15 +2,15 @@
 import { escapeHtml } from '../shared/dom.js';
 import { dayLabel, daysOff, duration, money } from '../shared/format.js';
 import { fieldShows, parseScore, partnerField, resultField, scoreField, tracks } from '../shared/sports.js';
-import { feelOf, INJURY_EMOJI, ZONES } from '../shared/workouts.js';
-import { emoji, sportIcon } from '../ui/emoji.js';
+import { feelOf, INJURY_ICON, ZONES } from '../shared/workouts.js';
+import { sportIcon, symbol } from '../ui/symbols.js';
 import { sessionTitle } from './session-list.js';
 
 /** @typedef {import('../shared/workouts.js').Session} Session */
 /** @typedef {import('../shared/sports.js').Sport} Sport */
 /** @typedef {import('../shared/sports.js').Field} Field */
 
-const withEmoji = (option) => `${option.emoji ? emoji(option.emoji) : ''}${escapeHtml(option.label)}`;
+const withIcon = (option) => `${option.icon ? symbol(option.icon) : ''}${escapeHtml(option.label)}`;
 
 /** The field's value as HTML, or '' when it has none. */
 function fieldValue(field, details) {
@@ -18,7 +18,7 @@ function fieldValue(field, details) {
   if (value == null || value === '' || (Array.isArray(value) && !value.length)) return '';
   if (field.kind === 'choice') {
     const option = field.options.find((o) => o.id === value);
-    return option ? withEmoji(option) : '';
+    return option ? withIcon(option) : '';
   }
   if (field.kind === 'pick') return escapeHtml([value].flat().join(' & '));
   return '';
@@ -44,10 +44,10 @@ export function sessionViewHtml({ sport, session, today, currency }) {
   const rows = sport.fields
     .filter((f) => f.kind !== 'score' && f !== result && !titled.has(f) && fieldShows(f, details))
     .map((f) => [f.label, fieldValue(f, details)]);
-  if (session.feel && tracks(sport, 'feel')) rows.unshift(['Felt', withEmoji(feelOf(session.feel))]);
+  if (session.feel && tracks(sport, 'feel')) rows.unshift(['Felt', withIcon(feelOf(session.feel))]);
   if (session.injury) {
     const label = session.injuryDays ? `${session.injury} · ${daysOff(session.injuryDays)}` : session.injury;
-    rows.unshift(['Injury', withEmoji({ emoji: INJURY_EMOJI, label })]);
+    rows.unshift(['Injury', withIcon({ icon: INJURY_ICON, label })]);
   }
   if (session.cost != null) rows.push(['Cost', escapeHtml(money(session.cost, currency))]);
   if (session.avgHr != null) rows.push(['Avg heart rate', `${session.avgHr} bpm`]);
@@ -58,7 +58,7 @@ export function sessionViewHtml({ sport, session, today, currency }) {
 
   const when = [dayLabel(session.date, today), session.minutes != null && duration(session.minutes)].filter(Boolean).join(' · ');
   return `<div class="view-head">
-      <span class="row-emoji">${sportIcon(sport)}</span>
+      <span class="row-symbol">${sportIcon(sport)}</span>
       <span class="view-heading"><span class="view-title">${escapeHtml(sessionTitle(sport, session))}</span>
         <span class="view-when">${escapeHtml(when)}</span></span>
       ${outcome ? `<span class="result ${outcome.id}">${escapeHtml(outcome.label)}</span>` : ''}

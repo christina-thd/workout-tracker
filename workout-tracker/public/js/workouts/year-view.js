@@ -1,17 +1,15 @@
 // "Year overview": one person's year across all the sports they have on.
 import { $, closest, escapeHtml } from '../shared/dom.js';
 import { daysOff, duration, money, plural } from '../shared/format.js';
-import { SPORTS, tracks } from '../shared/sports.js';
+import { tracks } from '../shared/sports.js';
 import { yearsOf, yearSummary } from '../shared/year.js';
 import { icon } from '../ui/icons.js';
+import { toneOf } from '../ui/symbols.js';
 import { chartCard, chartWidth, columnChart, emptyChart, tile, wireTooltips } from './charts.js';
 
 /** @typedef {import('../shared/workouts.js').Session} Session */
 /** @typedef {import('../shared/workouts.js').Purchase} Purchase */
 /** @typedef {import('../shared/sports.js').Sport} Sport */
-
-// each sport keeps its color whichever ones are played (fixed by SPORTS order, five series colors)
-const sportColor = (sport) => `var(--series-${SPORTS.indexOf(sport) + 1})`;
 
 const monthName = (year, month, style) =>
   new Date(Date.UTC(year, month, 15)).toLocaleDateString(undefined, { month: style, timeZone: 'UTC' });
@@ -50,7 +48,7 @@ export function renderYear({ sports, sessions, purchases, year, today, currency 
 
   // ----- sessions by month, stacked by sport -----
   const charts = $('yearCharts');
-  const series = sum.sports.map((s) => ({ name: s.name, color: sportColor(s) }));
+  const series = sum.sports.map((s) => ({ name: s.name, color: toneOf(s.icon) }));
   const months = chartCard('Sessions by month', String(shown), sum.count
     ? columnChart({
       width: chartWidth(charts),

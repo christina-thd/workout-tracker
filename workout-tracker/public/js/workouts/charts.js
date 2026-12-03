@@ -1,7 +1,7 @@
 // Dashboard SVG charts, drawn at display size so text stays the same size on any screen.
 import { $, escapeHtml } from '../shared/dom.js';
-import { emoji } from '../ui/emoji.js';
 import { icon } from '../ui/icons.js';
+import { symbol } from '../ui/symbols.js';
 
 /** A stat tile: label with an icon, a big value, and a small line under it. */
 export function tile(label, iconName, value, sub) {
@@ -44,7 +44,7 @@ const measure = (() => {
   };
 })();
 const SPLIT_PAD = 10; // .split-part's padding, both sides
-const SPLIT_EMOJI = 20; // emoji and its gap (.split-part .emoji-img)
+const SPLIT_ICON = 20; // icon and its gap (.split-part .symbol)
 
 /** Rounded top, square bottom. */
 function columnPath(x, base, w, h) {
@@ -160,7 +160,7 @@ export function lineChart({ width, height = 180, points, series }) {
 
 /**
  * Horizontal parts-of-a-whole bar with a legend.
- * @param {{ parts: { name: string, emoji?: string, count: number, color: string, light?: boolean,
+ * @param {{ parts: { name: string, icon?: string, count: number, color: string, light?: boolean,
  *   tip: string }[] }} options
  *   light: light fill, so the text on it is dark
  */
@@ -170,9 +170,9 @@ export function splitBar({ parts }) {
   const blocks = shown.map((p) => {
     const share = Math.round((p.count / total) * 100);
     const text = `${share}%`;
-    // every part is at least wide enough for its emoji and share, even a thin one
-    const minWidth = Math.ceil(measure(text)) + SPLIT_PAD + (p.emoji ? SPLIT_EMOJI : 0);
-    const content = (p.emoji ? emoji(p.emoji) : '') + text;
+    // every part is at least wide enough for its icon and share, even a thin one
+    const minWidth = Math.ceil(measure(text)) + SPLIT_PAD + (p.icon ? SPLIT_ICON : 0);
+    const content = (p.icon ? symbol(p.icon) : '') + text;
     return `<div class="split-part ${p.light ? 'light-fill' : 'dark-fill'}" style="flex:${p.count} 1 0;min-width:${minWidth}px;background:${p.color}"
       data-tip="${escapeHtml(`${p.tip}\n${p.count} of ${total} · ${share}%`)}">${content}</div>`;
   }).join('');

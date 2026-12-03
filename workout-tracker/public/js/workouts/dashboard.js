@@ -3,9 +3,9 @@ import { $, closest, escapeHtml } from '../shared/dom.js';
 import { compact, dayLabel, daysOff, duration, hours, money, plural } from '../shared/format.js';
 import { hasInsights, hasWatch, needsTime, partnerField, resultField, tracks } from '../shared/sports.js';
 import { bucketize, feelMix, heartRates, injured, inRange, partnerRecords, RANGES, summarize, weekStreak, zoneMix } from '../shared/stats.js';
-import { INJURY_EMOJI } from '../shared/workouts.js';
-import { emoji, sportIcon } from '../ui/emoji.js';
+import { INJURY_ICON } from '../shared/workouts.js';
 import { icon } from '../ui/icons.js';
+import { sportIcon, symbol } from '../ui/symbols.js';
 import { chartCard, chartWidth, columnChart, emptyChart, legend, lineChart, splitBar, tile, wireTooltips } from './charts.js';
 import { renderGear } from './gear-list.js';
 import { renderInsights } from './insights-view.js';
@@ -71,7 +71,7 @@ const MAX_INJURIES = 5;
 /** The latest injuries: what, when, and how long it kept you off; each opens its session. */
 function injuryRows(sessions, today) {
   return `<ul class="injuries">${sessions.slice(0, MAX_INJURIES).map((s) => `<li>
-    <button type="button" class="injury" data-session="${s.id}">${emoji(INJURY_EMOJI)}
+    <button type="button" class="injury" data-session="${s.id}">${symbol(INJURY_ICON)}
       <span class="injury-main"><span class="injury-name">${escapeHtml(s.injury)}</span>
         <span class="injury-date">${icon('calendar')}${escapeHtml(dayLabel(s.date, today))}</span></span>
       ${s.injuryDays ? `<span class="injury-off">${escapeHtml(daysOff(s.injuryDays))}</span>` : ''}${icon('forward')}
@@ -186,7 +186,7 @@ function renderStats({ sport, sessions, purchases, range, today, currency }) {
     const feels = feelMix(shown);
     cards.push(chartCard('How it felt', plural(sum.count, 'session'), sum.count
       ? splitBar({
-        parts: feels.map((f) => ({ name: f.label, emoji: f.emoji, count: f.count, color: COLORS.feels[f.id], light: LIGHT_FEELS.has(f.id), tip: f.label })),
+        parts: feels.map((f) => ({ name: f.label, icon: f.icon, count: f.count, color: COLORS.feels[f.id], light: LIGHT_FEELS.has(f.id), tip: f.label })),
       })
       : emptyChart('No sessions in this range yet.')));
   }

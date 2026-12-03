@@ -10,6 +10,7 @@
 - Insights tab with tips from your stats
 - Optional time for workouts
 - Year overview page
+- New icons for sports and sessions
 
 ## 1.2.1
 - Sports list shows the date of your last session

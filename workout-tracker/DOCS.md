@@ -192,7 +192,8 @@ To have it like an app on your phone, open the direct address `http://<your-home
 and choose **Add to Home Screen**. It works in the Home Assistant app too, from the sidebar. On a PC, press **n** to add
 a session (a purchase on the Gear tab) and Escape to close it.
 
-Emoji look the same on every phone and PC: they're drawn with [Twemoji](https://github.com/jdecked/twemoji)
+Sports, feelings and session options have the app's own icons, so they work without internet. Users' emoji look
+the same on every phone and PC: they're drawn with [Twemoji](https://github.com/jdecked/twemoji)
 (CC-BY 4.0), loaded from the internet. Without internet, each device's own emoji show instead.
 
 ## Install as an app on Android

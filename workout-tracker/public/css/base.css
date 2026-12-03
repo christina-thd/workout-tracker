@@ -29,7 +29,7 @@
   --series-2: #d95926;
   --series-3: #199e70;
   --series-4: #9085e9;
-  --series-5: #b8932a;
+  --series-5: #b0a01c;
   --series-loss: #e66767;
   --series-neutral: #4a5263;
   /* feel: a heat scale, calm yellow to exhausting red (validated: monotone lightness, neighbours apart in
@@ -95,6 +95,10 @@ button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-
 
 svg.icon { width: 1.2em; height: 1.2em; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 svg.icon-filled { fill: currentColor; stroke: none; }
+
+/* a sport's, feeling's or option's symbol (ui/symbols.js): an icon in its --tone, sized like the text around it */
+.symbol { display: inline-grid; place-items: center; flex: none; color: var(--tone); vertical-align: -0.22em; }
+.symbol svg.icon { width: 1.2em; height: 1.2em; }
 
 .emoji-img { display: inline-block; width: 1.2em; height: 1.2em; vertical-align: -0.22em; flex: none; user-select: none; }
 .emoji-text { font-style: normal; }

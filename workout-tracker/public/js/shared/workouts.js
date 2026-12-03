@@ -20,10 +20,10 @@
 
 /** Easiest to hardest; pickers and charts use this order. */
 export const FEELS = Object.freeze([
-  { id: 'chill', emoji: '😌', label: 'Chill' },
-  { id: 'good', emoji: '🙂', label: 'Good' },
-  { id: 'intense', emoji: '🔥', label: 'Intense' },
-  { id: 'exhausting', emoji: '🥵', label: 'Exhausting' },
+  { id: 'chill', icon: 'smile', label: 'Chill' },
+  { id: 'good', icon: 'thumb', label: 'Good' },
+  { id: 'intense', icon: 'flame', label: 'Intense' },
+  { id: 'exhausting', icon: 'battery', label: 'Exhausting' },
 ]);
 export const FEEL_IDS = Object.freeze(FEELS.map((f) => f.id));
 export const DEFAULT_FEEL = 'good';
@@ -39,7 +39,7 @@ export const MAX_PURCHASES = 5000;
 export const MAX_ITEM = 80;
 export const MAX_INJURY = 80;
 export const MAX_INJURY_DAYS = 365;
-export const INJURY_EMOJI = '🩹';
+export const INJURY_ICON = 'bandage';
 export const MAX_MINUTES = 24 * 60;
 export const MAX_COST = 100000;
 

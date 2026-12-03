@@ -7,7 +7,7 @@ import { byNewest } from '../shared/stats.js';
 import {
   DEFAULT_FEEL, DURATIONS, FEELS, isDate, localDate, MAX_INJURY_DAYS, MAX_MINUTES, WATCH_LIMITS, ZONES,
 } from '../shared/workouts.js';
-import { emoji, sportIcon } from '../ui/emoji.js';
+import { sportIcon, symbol } from '../ui/symbols.js';
 import { icon } from '../ui/icons.js';
 import { createSheet } from '../ui/sheet.js';
 import { tapTwice } from '../ui/tap-twice.js';
@@ -100,7 +100,7 @@ export function createSessionSheet({ getPeople, getSessions, getCurrency }) {
   function renderFeels() {
     $('sessionFeel').innerHTML = FEELS.map((f) =>
       `<button type="button" class="feel${f.id === feel ? ' selected' : ''}" role="radio" aria-checked="${f.id === feel}" data-feel="${f.id}">
-        <span class="feel-emoji">${emoji(f.emoji)}</span>${escapeHtml(f.label)}</button>`).join('');
+        <span class="feel-symbol">${symbol(f.icon)}</span>${escapeHtml(f.label)}</button>`).join('');
   }
   $('sessionFeel').addEventListener('click', (e) => {
     const button = closest(e, '[data-feel]');

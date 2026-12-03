@@ -132,12 +132,12 @@ body.offline .offline-badge { display: inline-flex; margin-left: auto; }
 }
 .sport-row:active { background: var(--surface-2); }
 @media (hover: hover) { .sport-row:hover { background: var(--surface-2); } }
-.sport-emoji { display: grid; place-items: center; flex: none; width: 48px; height: 48px; border-radius: 14px; background: var(--surface-3); font-size: 26px; }
+.sport-symbol { display: grid; place-items: center; flex: none; width: 48px; height: 48px; border-radius: 14px; background: var(--surface-3); font-size: 26px; }
 .sport-text { display: flex; flex-direction: column; flex: 1; min-width: 0; gap: 2px; }
 .sport-name { font-size: 16px; font-weight: 700; }
 .sport-summary { color: var(--muted); font-size: 12.5px; }
 .sport-row > svg.icon { color: var(--faint); }
-.sport-emoji .emoji-img { width: 28px; height: 28px; }
+.sport-symbol .symbol svg.icon { width: 28px; height: 28px; }
 .link-row {
   display: flex;
   align-items: center;
@@ -184,8 +184,8 @@ body.offline .offline-badge { display: inline-flex; margin-left: auto; }
   font-weight: 700;
   letter-spacing: -0.01em;
 }
-.sport-button svg.icon { width: 20px; height: 20px; color: var(--muted); stroke-width: 2.2; }
-.sport-button .emoji-img { width: 22px; height: 22px; margin-right: 2px; }
+.sport-button > svg.icon { width: 20px; height: 20px; color: var(--muted); stroke-width: 2.2; }
+.sport-button .symbol svg.icon { width: 22px; height: 22px; margin-right: 2px; }
 .sport-button:active { background: var(--surface-2); }
 @media (hover: hover) { .sport-button:hover { background: var(--surface-2); } }
 .view-tabs { margin-top: 10px; max-width: 460px; }
@@ -277,7 +277,8 @@ body.offline .offline-badge { display: inline-flex; margin-left: auto; }
 .split-part.dark-fill { color: #ffffff; }
 .legend .count { color: var(--faint); }
 .split-part { gap: 5px; }
-.split-part .emoji-img { width: 15px; height: 15px; flex: none; }
+.split-part .symbol { color: inherit; } /* on its own color: the part's text color instead */
+.split-part .symbol svg.icon { width: 15px; height: 15px; flex: none; }
 
 /* "Discard changes?" (js/ui/discard.js): centered, above the sheets */
 .dialog-layer {
@@ -330,7 +331,7 @@ body.offline .offline-badge { display: inline-flex; margin-left: auto; }
 .injuries { margin: -4px 0; padding: 0; list-style: none; }
 .injuries li + li { border-top: 1px solid var(--grid); }
 .injury { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 52px; padding: 6px 0; text-align: left; }
-.injury .emoji-img { width: 20px; height: 20px; }
+.injury .symbol svg.icon { width: 20px; height: 20px; }
 .injury-main { display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 0; }
 .injury-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14px; font-weight: 600; }
 .injury-date { display: inline-flex; align-items: center; gap: 4px; color: var(--muted); font-size: 12px; }
@@ -374,8 +375,15 @@ body.offline .offline-badge { display: inline-flex; margin-left: auto; }
 }
 .row:active { background: var(--surface-2); }
 @media (hover: hover) { .row:hover { background: var(--surface-2); } }
-.row-emoji { display: grid; place-items: center; flex: none; width: 38px; height: 38px; border-radius: 11px; background: var(--surface-3); color: var(--muted); }
-.row-emoji .emoji-img { width: 22px; height: 22px; }
+.row-symbol { display: grid; place-items: center; flex: none; width: 38px; height: 38px; border-radius: 11px; background: var(--surface-3); color: var(--muted); }
+.row-symbol .symbol svg.icon { width: 22px; height: 22px; }
+/* in a square (a sport's, a session's), the symbol fills it with a tint of its color */
+.sport-symbol .symbol, .row-symbol .symbol {
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  background: color-mix(in srgb, var(--tone) 16%, transparent);
+}
 .row-main { display: flex; flex-direction: column; flex: 1; min-width: 0; gap: 1px; }
 .row-title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14.5px; font-weight: 600; }
 .row-meta { display: flex; flex-wrap: wrap; gap: 2px 10px; color: var(--faint); font-size: 12px; }
@@ -425,7 +433,7 @@ body.offline .offline-badge { display: inline-flex; margin-left: auto; }
 
 .sheet-head { display: flex; align-items: center; gap: 10px; padding: 0 14px 8px; }
 .sheet-title { display: flex; flex: 1; align-items: center; gap: 9px; min-width: 0; margin: 0; font-size: 16px; font-weight: 700; }
-.sheet-title .emoji-img { width: 22px; height: 22px; }
+.sheet-title .symbol svg.icon { width: 22px; height: 22px; }
 .sheet-close { margin-left: auto; padding: 6px 4px; color: var(--accent); font-size: 14px; font-weight: 600; }
 .sheet-edit {
   display: inline-flex;
@@ -445,8 +453,8 @@ body.offline .offline-badge { display: inline-flex; margin-left: auto; }
 /* a saved session, read-only */
 .session-view { gap: 14px; }
 .view-head { display: flex; align-items: center; gap: 12px; padding: 4px 2px 0; }
-.view-head .row-emoji { width: 44px; height: 44px; }
-.view-head .row-emoji .emoji-img { width: 26px; height: 26px; }
+.view-head .row-symbol { width: 44px; height: 44px; }
+.view-head .row-symbol .symbol svg.icon { width: 26px; height: 26px; }
 .view-heading { display: flex; flex: 1; flex-direction: column; gap: 2px; min-width: 0; }
 .view-title { font-size: 17px; font-weight: 700; }
 .view-when { color: var(--muted); font-size: 13px; }
@@ -472,7 +480,7 @@ body.offline .offline-badge { display: inline-flex; margin-left: auto; }
 .view-list > div + div { border-top: 1px solid var(--line); }
 .view-list dt { color: var(--muted); font-size: 13.5px; }
 .view-list dd { display: inline-flex; align-items: center; gap: 6px; margin: 0; font-size: 14px; font-weight: 600; text-align: right; }
-.view-list .emoji-img { width: 17px; height: 17px; }
+.view-list .symbol svg.icon { width: 17px; height: 17px; }
 .view-zones { display: flex; gap: 6px; }
 .view-zone { display: flex; flex: 1; flex-direction: column; align-items: center; gap: 2px; min-width: 0; padding: 8px 4px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface-2); }
 .view-zone small { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--muted); font-size: 11px; }
@@ -522,10 +530,10 @@ input[type="date"].text-input { min-width: 0; -webkit-appearance: none; appearan
   font-weight: 600;
   transition: background 160ms, color 160ms, border-color 160ms;
 }
-/* picked: outlined and tinted, not filled, so emoji sit on the dark like everywhere else */
+/* picked: outlined and tinted, not filled, so icons sit on the dark like everywhere else */
 .chip.selected { border-color: var(--accent); background: rgb(63 143 95 / 0.14); color: var(--ink); }
 .chip:active { transform: scale(0.96); }
-.chip .emoji-img { width: 16px; height: 16px; }
+.chip .symbol svg.icon { width: 16px; height: 16px; }
 
 .feels { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
 .feel {
@@ -542,10 +550,10 @@ input[type="date"].text-input { min-width: 0; -webkit-appearance: none; appearan
   font-weight: 600;
   transition: background 160ms, border-color 160ms, color 160ms;
 }
-.feel-emoji { display: grid; filter: grayscale(0.7); opacity: 0.7; transition: filter 160ms, opacity 160ms; }
-.feel-emoji .emoji-img { width: 26px; height: 26px; }
+.feel-symbol { display: grid; filter: grayscale(0.7); opacity: 0.7; transition: filter 160ms, opacity 160ms; }
+.feel-symbol .symbol svg.icon { width: 26px; height: 26px; }
 .feel.selected { border-color: var(--accent); background: var(--surface-3); color: var(--ink); }
-.feel.selected .feel-emoji { filter: none; opacity: 1; }
+.feel.selected .feel-symbol { filter: none; opacity: 1; }
 .feel:active { transform: scale(0.96); }
 
 .sport-fields { display: flex; flex-direction: column; gap: 12px; }
@@ -734,7 +742,7 @@ input[type="date"].text-input { min-width: 0; -webkit-appearance: none; appearan
 .toggle-list { display: flex; flex-direction: column; margin: 0; padding: 0; list-style: none; }
 .toggle-row { display: flex; align-items: center; gap: 10px; min-height: 46px; border-bottom: 1px solid var(--line); }
 .toggle-row:last-child { border-bottom: 0; }
-.toggle-icon .emoji-img { width: 22px; height: 22px; }
+.toggle-icon .symbol svg.icon { width: 22px; height: 22px; }
 .toggle-name { flex: 1; font-size: 15px; font-weight: 500; }
 .switch {
   position: relative;

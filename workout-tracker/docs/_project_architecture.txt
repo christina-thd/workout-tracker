@@ -32,8 +32,8 @@ workout-tracker/                   Home Assistant add-on containing the app
 │       ├── shared/  workouts.js (people, feels, limits, dates, emoji) and sports.js (sports, their fields and gear,
 │       │            lists, scores): used by the server too; stats.js (ranges, totals, chart series), insights.js
 │       │            (tips from the stats), year.js (Year overview), format, api, dom, storage
-│       ├── ui/      back, sheet, discard, emoji (Twemoji), emoji-picker, menu (dropdowns), tap-twice, confirm,
-│       │            viewport, toast, icons
+│       ├── ui/      back, sheet, discard, emoji (users' Twemoji), emoji-picker, menu (dropdowns), tap-twice, confirm,
+│       │            viewport, toast, icons, symbols (sports', feelings' and options' icons in their colors)
 │       └── workouts/ home (who's this?), person-sheet, person-chip, sports-sheet, sports-view, lists-sheet (players and clubs), dashboard
 │                    (tabs, Stats), charts, session-list, session-view, gear-list, insights-view, rows,
 │                    session-sheet, sport-fields, purchase-sheet, year-view

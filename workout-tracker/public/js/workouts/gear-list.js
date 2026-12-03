@@ -36,7 +36,7 @@ export function renderGear({ sport, purchases, today, currency }) {
   const rows = groupByMonth([...purchases].sort(byNewest), {
     summary: (month) => `<span>${escapeHtml(money(total(month), currency))}</span>`,
     html: (p) => `<li><button type="button" class="row" data-purchase="${p.id}">
-      <span class="row-emoji">${icon('bag')}</span>
+      <span class="row-symbol">${icon('bag')}</span>
       <span class="row-main"><span class="row-title">${escapeHtml(p.item)}</span>
         <span class="row-meta"><span>${escapeHtml(kindOf(p.category))}</span><span>${escapeHtml(dayLabel(p.date, today))}</span>${p.note ? `<span>${icon('note')}</span>` : ''}</span></span>
       <span class="row-side"><span class="row-value">${escapeHtml(money(p.cost, currency))}</span></span>

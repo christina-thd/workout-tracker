@@ -4,7 +4,7 @@ import { $, closest, escapeHtml, numberValue } from '../shared/dom.js';
 import { currencySymbol } from '../shared/format.js';
 import { sportOf } from '../shared/sports.js';
 import { isDate, localDate, MAX_COST } from '../shared/workouts.js';
-import { sportIcon } from '../ui/emoji.js';
+import { sportIcon } from '../ui/symbols.js';
 import { icon } from '../ui/icons.js';
 import { createSheet } from '../ui/sheet.js';
 import { tapTwice } from '../ui/tap-twice.js';

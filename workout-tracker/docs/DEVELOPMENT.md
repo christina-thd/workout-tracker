@@ -49,13 +49,14 @@ public/                   browser (plain ES modules, no build step)
   css/                    base.css (theme, chart colors, shared components), app.css (everything else)
   js/app.js               entry: keeps the latest view, remembers who and what you're looking at, switches the
                           screens (home → a user's sports → a sport's dashboard or their year), wires the parts
-  js/shared/              used by the server too: workouts.js (users, feels, limits, dates, emoji), sports.js
+  js/shared/              used by the server too: workouts.js (users, feels, limits, dates, user emoji), sports.js
                           (every sport: its fields, gear and lists; scores); page only: stats.js (ranges, totals,
                           chart series), insights.js (the Insights tab's tips, one rule each), year.js (the year overview's
                           totals), format.js, api, dom, storage
   js/ui/                  reusable pieces (as in the other add-ons): back (phone back button), sheet (bottom
                           sheets, swipe to close), emoji-picker, confirm (type "delete"), viewport, toast, icons;
-                          emoji (Twemoji images, the same on every device), menu (the app's own dropdowns: a list,
+                          symbols (sports', feelings' and options' icons, each in its color), emoji (users' Twemoji
+                          images, the same on every device), menu (the app's own dropdowns: a list,
                           or a number pad), tap-twice (a second tap to delete), discard ("Discard changes?" when a
                           sheet with unsaved changes is closed)
   js/workouts/            home (who's this?), person-sheet (a user: new, rename, emoji, delete), person-chip (the
@@ -112,8 +113,12 @@ in brackets, and the side with the 7 always has more of them).
 looks different on every device: a button opens a panel of options under it (a number pad for a score's box). The sheet's grid fills in the result from the sets
 (`scoreResult`); the result can still be changed by hand.
 
-**Emoji** are Twemoji SVGs from jsDelivr (`js/ui/emoji.js`, pinned version), so they look the same on Android, iOS and
-Windows; if one can't load, the emoji's own character shows. Dropdown options stay plain text.
+**Symbols:** sports, feelings and session options name an icon (`icon: 'padel'`), drawn by `js/ui/icons.js` and
+colored by `js/ui/symbols.js` (a sport's color is its series color, so the Year overview's chart matches it). In a
+square (the sports list, session rows) the icon sits on a tint of its color.
+
+**Emoji** are only users' own now: Twemoji SVGs from jsDelivr (`js/ui/emoji.js`, pinned version), so they look the
+same on Android, iOS and Windows; if one can't load, the emoji's own character shows. Dropdown options stay plain text.
 
 **Charts** are drawn as SVG at the width they're shown (`js/workouts/charts.js`), so text stays the same size on any
 screen; they're drawn again when the width changes. The numbers come from `js/shared/stats.js`, which is pure and
@@ -149,9 +154,8 @@ under `/api/hassio_ingress/<token>/`.
 
 ## Adding a sport
 
-1. Add an entry to `SPORTS` in `public/js/shared/sports.js`: `id`, `name`, `emoji`, its `fields` (or none) and its
-   `gear` kinds. A sport Unicode has no emoji for gets its own `image` too (an SVG in `public/img/sports/`, drawn
-   flat like Twemoji, as padel's is). `tracks` leaves out fields every session otherwise has: `{ time, feel, cost,
+1. Add an entry to `SPORTS` in `public/js/shared/sports.js`: `id`, `name`, `icon`, its `fields` (or none) and its
+   `gear` kinds. Its icon is drawn in `public/js/ui/icons.js` and given a color in `public/js/ui/symbols.js`. `tracks` leaves out fields every session otherwise has: `{ time, feel, cost,
    watch }` set to false (snowboard: no smartwatch; workout: none of them). The sheet hides them, the server stores
    them as null, and the stats drop their tiles and charts (without time, a Sessions chart takes Time played's
    place). `gear: []` removes the Gear tab. `durations` and `defaultMinutes` suit longer sessions (snowboard: 2h–6h,
