@@ -30,19 +30,11 @@ export function renderSports({ person, sessions, today }) {
   $('openLists').innerHTML = `${icon('users')}<span>Players, clubs and places</span><span class="link-row-count">${names || ''}</span>${icon('forward')}`;
 }
 
-/**
- * @param {{ onPick(sportId: string): void, onSwitchPerson(): void, onLists(): void, onChooseSports(): void,
- *   onYear(): void }} handlers
- */
-export function wireSports({ onPick, onSwitchPerson, onLists, onChooseSports, onYear }) {
+/** @param {{ onPick(sportId: string): void, onSwitchPerson(): void, onLists(): void }} handlers */
+export function wireSports({ onPick, onSwitchPerson, onLists }) {
   $('sportList').addEventListener('click', (e) => {
     const row = closest(e, '[data-sport]');
     if (row) onPick(row.dataset.sport);
   });
   $('sportsPerson').addEventListener('click', onSwitchPerson);
-  $('openLists').addEventListener('click', onLists);
-  $('chooseSports').innerHTML = icon('settings');
-  $('chooseSports').addEventListener('click', onChooseSports);
-  $('openYear').innerHTML = icon('chart');
-  $('openYear').addEventListener('click', onYear);
-}
+  $('openLists').addEventListener('click', onLists);}

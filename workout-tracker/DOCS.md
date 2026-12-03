@@ -25,7 +25,7 @@ There are no passwords: anyone can pick anyone. It's for keeping things tidy, no
 
 ### Choosing your sports
 
-Everyone sees every sport to start with. To keep your list to the ones you do, tap **⚙** next to your name above
+Everyone sees every sport to start with. To keep your list to the ones you do, tap **Settings** in the bar at the bottom
 your sports and switch sports on or off. Turning one off only hides it: its sessions and purchases
 are kept, and turning it back on brings them all back. One sport always stays on.
 
@@ -95,7 +95,7 @@ Insights tab.
 
 ## Year overview
 
-The chart button next to ⚙ on your sports opens the **Year overview**: all the sports you have on, together.
+**Year** in the bar at the bottom opens the **Year overview**: all the sports you have on, together.
 
 - **Sessions**, **time**, **active weeks** (with your best run of weeks in a row) and what you **spent**.
 - **Sessions by month**, one color per sport.

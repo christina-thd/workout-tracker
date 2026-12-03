@@ -2,6 +2,7 @@
 
 ## 2.0.1
 - Smartwatch fields scroll into view when opened
+- Bottom bar for sports, year and settings
 
 ## 2.0.0
 - Sessions open as a summary, with an Edit button

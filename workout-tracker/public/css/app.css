@@ -96,24 +96,6 @@ body.offline .offline-badge { display: inline-flex; margin-left: auto; }
   font-weight: 600;
 }
 .person-chip .emoji-img { width: 24px; height: 24px; }
-/* a round icon button in a header: the sports' Year overview and ⚙ (choose your sports) */
-.icon-button {
-  display: grid;
-  place-items: center;
-  flex: none;
-  width: 34px;
-  height: 34px;
-  margin-left: auto;
-  border-radius: 50%;
-  border: 1px solid var(--line);
-  background: var(--surface);
-  color: var(--muted);
-}
-.icon-button svg.icon { width: 18px; height: 18px; }
-.icon-button:active { background: var(--surface-2); }
-@media (hover: hover) { .icon-button:hover { color: var(--ink); background: var(--surface-2); } }
-.icon-button + .person-chip { margin-left: 8px; }
-.icon-button + .icon-button { margin-left: 0; }
 .person-chip span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .person-chip:active { background: var(--surface-2); }
 @media (hover: hover) { .person-chip:hover { background: var(--surface-2); } }
@@ -408,6 +390,39 @@ body.offline .offline-badge { display: inline-flex; margin-left: auto; }
 .result.draw { background: rgb(149 160 181 / 0.16); color: var(--muted); }
 .empty { margin: 0; padding: 28px 12px; color: var(--faint); font-size: 13px; text-align: center; }
 .empty .pill { margin-top: 12px; }
+
+/* ----- bottom bar: sports, year, settings ----- */
+
+.nav-bar {
+  position: fixed;
+  inset: auto 0 0;
+  z-index: 10;
+  display: flex;
+  justify-content: center;
+  padding: 6px 12px calc(6px + var(--safe-bottom));
+  border-top: 1px solid var(--line);
+  background: rgb(11 13 18 / 0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+.nav-bar > button {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  max-width: 160px;
+  padding: 6px 0 4px;
+  border-radius: 12px;
+  color: var(--muted);
+  font-size: 11.5px;
+  font-weight: 600;
+}
+.nav-bar svg.icon { width: 22px; height: 22px; }
+.nav-bar > button.selected { color: var(--accent-light); }
+.nav-bar > button:active { background: var(--surface); }
+@media (hover: hover) { .nav-bar > button:not(.selected):hover { color: var(--ink); } }
+body.has-nav:not(.locked) { --toast-room: 62px; }
 
 /* ----- + button ----- */
 

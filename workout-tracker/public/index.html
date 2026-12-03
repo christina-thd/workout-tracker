@@ -33,8 +33,6 @@
     <div class="view sports-view" id="sportsView" hidden>
       <header class="top">
         <h1 class="screen-title">Sports</h1>
-        <button type="button" class="icon-button" id="openYear" aria-label="Year overview" title="Year overview"></button>
-        <button type="button" class="icon-button" id="chooseSports" aria-label="Choose your sports" title="Choose your sports"></button>
         <button type="button" class="person-chip" id="sportsPerson"></button>
       </header>
       <div class="sport-list" id="sportList" role="list"></div>
@@ -77,7 +75,7 @@
     <!-- year overview: all of a person's sports -->
     <div class="view year-view" id="yearView" hidden>
       <header class="top">
-        <button type="button" class="sport-button" id="yearBack"></button>
+        <h1 class="screen-title">Year overview</h1>
       </header>
       <div class="segmented range-tabs year-tabs" id="yearTabs" role="radiogroup" aria-label="Year"></div>
       <div class="tiles year-tiles" id="yearTiles" aria-label="Totals"></div>
@@ -86,6 +84,8 @@
   </div>
 
   <button type="button" class="fab" id="addButton" hidden></button>
+  <!-- a user's sports, their year, settings -->
+  <nav class="nav-bar" id="navBar" aria-label="Sections" hidden></nav>
   <!-- chart tooltip -->
   <div class="chart-tip" id="chartTip" role="tooltip" hidden></div>
   <!-- dropdown menu -->

@@ -3,7 +3,6 @@ import { $, closest, escapeHtml } from '../shared/dom.js';
 import { daysOff, duration, money, plural } from '../shared/format.js';
 import { tracks } from '../shared/sports.js';
 import { yearsOf, yearSummary } from '../shared/year.js';
-import { icon } from '../ui/icons.js';
 import { toneOf } from '../ui/symbols.js';
 import { chartCard, chartWidth, columnChart, emptyChart, tile, wireTooltips } from './charts.js';
 
@@ -26,7 +25,6 @@ const highlights = (rows) => `<dl class="highlights">${rows.filter(([, value]) =
 export function renderYear({ sports, sessions, purchases, year, today, currency }) {
   const years = yearsOf(sessions.filter((s) => sports.some((sport) => sport.id === s.sport)), today);
   const shown = year != null && years.includes(year) ? year : years[0];
-  $('yearBack').innerHTML = `${icon('back')}<span>Year overview</span>`;
   $('yearTabs').hidden = years.length < 2;
   $('yearTabs').innerHTML = years.map((y) =>
     `<button type="button" role="radio" data-year="${y}" class="${y === shown ? 'selected' : ''}" aria-checked="${y === shown}">${y}</button>`).join('');
@@ -78,12 +76,11 @@ export function renderYear({ sports, sessions, purchases, year, today, currency 
   return shown;
 }
 
-/** @param {{ onYear(year: number): void, onBack(): void }} handlers */
-export function wireYear({ onYear, onBack }) {
+/** @param {{ onYear(year: number): void }} handlers */
+export function wireYear({ onYear }) {
   $('yearTabs').addEventListener('click', (e) => {
     const button = closest(e, '[data-year]');
     if (button) onYear(Number(button.dataset.year));
   });
-  $('yearBack').addEventListener('click', onBack);
   wireTooltips($('yearCharts'));
 }

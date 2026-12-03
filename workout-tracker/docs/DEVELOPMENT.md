@@ -60,8 +60,8 @@ public/                   browser (plain ES modules, no build step)
                           or a number pad), tap-twice (a second tap to delete), discard ("Discard changes?" when a
                           sheet with unsaved changes is closed)
   js/workouts/            home (who's this?), person-sheet (a user: new, rename, emoji, delete), person-chip (the
-                          user's emoji and name, top right of the sports), sports-sheet (the ⚙ next to it: each sport
-                          on or off), sports-view (a user's sports), lists-sheet (players
+                          user's emoji and name, top right of the sports), sports-sheet (Settings: each sport on or
+                          off), sports-view (a user's sports), nav-bar (Sports, Year, Settings), lists-sheet (players
                           and clubs), dashboard (the tabs, and Stats: tiles and charts), charts (SVG columns, lines,
                           split bars, tooltips), session-list and gear-list (the other two tabs, by month: rows),
                           session-sheet with sport-fields (the sport's own fields: buttons, dropdowns, the score

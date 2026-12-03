@@ -1,4 +1,5 @@
-// Entry point: home → sports → dashboard (or year overview) screens, fed by the live server view.
+// Entry point: home → sports (or the year overview, side by side in the bottom bar) → dashboard screens, fed by the live
+// server view.
 // The server is the source of truth; views only send actions, never mutate locally.
 import { subscribe } from './shared/api.js';
 import { $ } from './shared/dom.js';
@@ -13,6 +14,7 @@ import { createSportsSheet } from './workouts/sports-sheet.js';
 import { createPersonSheet } from './workouts/person-sheet.js';
 import { createPurchaseSheet } from './workouts/purchase-sheet.js';
 import { createSessionSheet } from './workouts/session-sheet.js';
+import { renderNavBar, wireNavBar } from './workouts/nav-bar.js';
 import { renderSports, wireSports } from './workouts/sports-view.js';
 import { renderYear, wireYear } from './workouts/year-view.js';
 import { goBack, pushBack } from './ui/back.js';
@@ -37,7 +39,7 @@ let tab = TABS.includes(storage.get('workouts.tab')) ? storage.get('workouts.tab
 let year = null;
 /** @type {'home' | 'sports' | 'dashboard' | 'year'} */
 let screen = 'home';
-const DEPTH = { home: 0, sports: 1, dashboard: 2, year: 2 }; // history entries per screen
+const DEPTH = { home: 0, sports: 1, year: 1, dashboard: 2 }; // history entries per screen (sports and year are tabs)
 
 const sportKey = () => `workouts.sport.${person}`;
 const getPerson = () => people.find((p) => p.id === person);
@@ -81,9 +83,10 @@ function openSport(id) {
   showScreen('dashboard');
 }
 
+/** A tab next to the sports: switching doesn't add a history step. */
 function openYear() {
+  if (screen === 'year') return;
   year = null;
-  pushBack(() => showScreen('sports'));
   showScreen('year');
 }
 
@@ -151,6 +154,10 @@ function render() {
   const today = localDate();
   $('addButton').hidden = screen !== 'dashboard';
   document.body.classList.toggle('has-fab', screen === 'dashboard');
+  const tabbed = screen === 'sports' || screen === 'year';
+  $('navBar').hidden = !tabbed;
+  document.body.classList.toggle('has-nav', tabbed);
+  if (tabbed) renderNavBar(screen);
   if (screen === 'home') return renderHome({ people, current: person });
   const who = getPerson();
   if (!who) return;
@@ -186,15 +193,17 @@ wireSports({
   onPick: openSport,
   onSwitchPerson: goHome,
   onLists: () => listsSheet.open(),
-  onChooseSports: () => sportsSheet.open(),
+});
+wireNavBar({
+  onSports: () => showScreen('sports'),
   onYear: openYear,
+  onSettings: () => sportsSheet.open(),
 });
 wireYear({
   onYear: (id) => {
     year = id;
     render();
   },
-  onBack: () => goBack(),
 });
 wireDashboard({
   onTab: setTab,
