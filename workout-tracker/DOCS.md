@@ -38,10 +38,10 @@ session of that sport. Every session has:
 |-------|-|
 | **Date** | the day of the session |
 | **Minutes** | how long; **1h**, **1h 30m**, **2h** and **3h** fill it in (some sports have their own) |
-| **How did it feel?** | 😌 Chill, 🙂 Good, 🔥 Intense or 🥵 Exhausting |
+| **How did it feel?** | Chill, Good, Intense or Exhausting |
 | **Cost** | what the session cost you, in the add-on's currency; leave it empty if you don't know |
 | **Smartwatch** | average and max heart rate (bpm), calories, and minutes in each heart-rate zone (Light, Intensive, Aerobic, Anaerobic, VO2 max), as your watch shows them after the session (not every sport) |
-| **Injury** | tap **Injury** to note anything that got hurt, like a sore knee, and how many days it kept you off; the session gets a 🩹 in the list, and Stats lists your latest injuries |
+| **Injury** | tap **Injury** to note anything that got hurt, like a sore knee, and how many days it kept you off; the session gets a plaster icon in the list, and Stats lists your latest injuries |
 | **Notes** | anything else: what went well, what to work on |
 
 The sport's own details come between them (see [Sports](#sports)), and some sports leave fields out. Only the date
@@ -111,7 +111,7 @@ A padel session also has:
 
 | Field | |
 |-------|-|
-| **Session** | 🏆 Match or 🎯 Training |
+| **Session** | Match or Training |
 | **Score** | for a match, set by set (see below) |
 | **Result** | Won, Lost or Draw (e.g. a set each when the court time ran out); filled in from the score |
 | **Partner**, **Opponents** | who you played with and against, from your players |
@@ -159,7 +159,7 @@ Kept simple: no score, club, partner or cost, and no Gear tab. A basketball sess
 
 | Field | |
 |-------|-|
-| **Session** | 🎯 Practice (the default) or 🏆 Game |
+| **Session** | Practice (the default) or Game |
 | **Result** | for a game: Won or Lost |
 | **Court** | indoor or outdoor (remembered from your last session) |
 
@@ -176,8 +176,8 @@ and a first session starts at 4h.
 
 ### Workout
 
-The simplest: just that you trained, and what. A workout is the **Date**, its **Focus** (🦵 Legs, the default,
-💪 Arms or 🏋️ Torso) and notes, and **Minutes** if you want them (**30m**, **45m**, **1h** and **1h 30m** fill it in;
+The simplest: just that you trained, and what. A workout is the **Date**, its **Focus** (Legs, the default,
+Arms or Torso) and notes, and **Minutes** if you want them (**30m**, **45m**, **1h** and **1h 30m** fill it in;
 tap the picked one again to clear it). No cost, how it felt or smartwatch, and no Gear tab.
 
 **Stats.** The **Sessions**, **Time** (from the workouts that have it) and **Streak** tiles, and a **Sessions** chart:
