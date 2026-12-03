@@ -78,6 +78,21 @@ describe('sessions', () => {
     assert.deepEqual(state.people[0].places, ['Kaimaktsalan']);
   });
 
+  test('an injury is kept on one trimmed line; none is an empty string', () => {
+    act(padel({ injury: '  Sore\n left   knee ' }));
+    act(padel());
+    assert.deepEqual(state.sessions.map((s) => s.injury), ['Sore left knee', '']);
+  });
+
+  test('days off are kept with an injury, dropped without one, and must be 1 to 365', () => {
+    act(padel({ injury: 'Sore knee', injuryDays: 10 }));
+    act(padel({ injuryDays: 4 }));
+    assert.deepEqual(state.sessions.map((s) => s.injuryDays), [10, null]);
+    for (const injuryDays of [0, 2.5, 400, '3']) {
+      assert.throws(() => act(padel({ injury: 'Sore knee', injuryDays })), ActionError, String(injuryDays));
+    }
+  });
+
   test('a workout keeps no minutes, feel or cost, and needs no minutes', () => {
     act({ type: 'addSession', personId, sport: 'workout', date: '2026-11-10', feel: 'intense', cost: 5, details: { focus: 'torso' } });
     const [s] = state.sessions;

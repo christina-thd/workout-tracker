@@ -41,6 +41,7 @@ session of that sport. Every session has:
 | **How did it feel?** | 😌 Chill, 🙂 Good, 🔥 Intense or 🥵 Exhausting |
 | **Cost** | what the session cost you, in the add-on's currency; leave it empty if you don't know |
 | **Smartwatch** | average and max heart rate (bpm) and calories, as your watch shows them after the session (not every sport) |
+| **Injury** | tap **Injury** to note anything that got hurt, like a sore knee, and how many days it kept you off; the session gets a 🩹 in the list, and Stats lists your latest injuries |
 | **Notes** | anything else: what went well, what to work on |
 
 The sport's own details come between them (see [Sports](#sports)), and some sports leave fields out. Only the date

@@ -79,6 +79,9 @@ body.locked { position: fixed; left: 0; right: 0; overflow: hidden; }
 body.has-fab:not(.locked) { --toast-room: 74px; }
 
 button, input, textarea, select { font: inherit; color: inherit; }
+/* numbers are typed on the keypad; up/down arrows only crowd the box */
+input[type="number"] { -moz-appearance: textfield; appearance: textfield; }
+input[type="number"]::-webkit-inner-spin-button, input[type="number"]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
 button { border: 0; background: none; padding: 0; cursor: pointer; touch-action: manipulation; }
 button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 [hidden] { display: none !important; }

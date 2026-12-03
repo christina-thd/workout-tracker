@@ -130,6 +130,12 @@
           </label>
         </div>
 
+        <button type="button" class="fold-toggle" id="injuryToggle" aria-expanded="false" aria-controls="injuryField"></button>
+        <div class="injury-fields" id="injuryField" hidden>
+          <input type="text" class="text-input" id="sessionInjury" maxlength="80" placeholder="e.g. Sore left knee" aria-label="Injury">
+          <input type="number" class="text-input" id="sessionInjuryDays" min="1" max="365" step="1" inputmode="numeric" placeholder="Days off" aria-label="Days off">
+        </div>
+
         <label class="field">
           <span class="settings-label">Notes (optional)</span>
           <textarea class="note-input" id="sessionNote" rows="2" maxlength="2000" placeholder="What went well, what to work on…"></textarea>

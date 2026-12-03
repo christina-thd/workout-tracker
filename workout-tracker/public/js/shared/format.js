@@ -2,6 +2,9 @@
 
 export const plural = (count, word) => `${count} ${word}${count === 1 ? '' : 's'}`;
 
+/** How long an injury kept you off: "1 day off", "10 days off". */
+export const daysOff = (days) => `${plural(days, 'day')} off`;
+
 /** "45m", "1h 30m", "2h". */
 export function duration(minutes) {
   const m = Math.round(minutes);

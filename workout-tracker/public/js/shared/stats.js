@@ -162,6 +162,9 @@ export function feelMix(sessions) {
   return FEELS.map((f) => ({ ...f, count: sessions.filter((s) => s.feel === f.id).length }));
 }
 
+/** The sessions with an injury, newest first. */
+export const injured = (sessions) => sessions.filter((s) => s.injury).sort(byNewest);
+
 /** The latest `limit`, oldest first. */
 export function heartRates(sessions, limit = 40) {
   return sessions

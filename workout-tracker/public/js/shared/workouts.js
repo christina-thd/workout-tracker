@@ -6,10 +6,12 @@
  *   hiddenSports: the sports they turned off (hidden, their data kept); new sports are on for everyone
  * @typedef {'chill' | 'good' | 'intense' | 'exhausting'} Feel
  * @typedef {{ id: string, personId: string, sport: string, date: string, minutes: number | null, feel: Feel | null,
- *   cost: number | null, avgHr: number | null, maxHr: number | null, calories: number | null, note: string,
- *   details: import('./sports.js').Details, createdAt: number, updatedAt: number }} Session
+ *   cost: number | null, avgHr: number | null, maxHr: number | null, calories: number | null, injury: string,
+ *   injuryDays: number | null, note: string, details: import('./sports.js').Details, createdAt: number,
+ *   updatedAt: number }} Session
  *   date is a local calendar day with no time zone; cost null means not entered, 0 means free; minutes and feel are
- *   null for a sport that doesn't track them (sports.js `tracks`)
+ *   null for a sport that doesn't track them (sports.js `tracks`); injury is what got hurt, '' for nothing;
+ *   injuryDays: how many days it kept you off, null if not entered
  * @typedef {{ id: string, personId: string, sport: string, date: string, item: string, category: string,
  *   cost: number, note: string, createdAt: number, updatedAt: number }} Purchase
  */
@@ -33,6 +35,9 @@ export const MAX_PEOPLE = 20;
 export const MAX_SESSIONS = 20000;
 export const MAX_PURCHASES = 5000;
 export const MAX_ITEM = 80;
+export const MAX_INJURY = 80;
+export const MAX_INJURY_DAYS = 365;
+export const INJURY_EMOJI = '🩹';
 export const MAX_MINUTES = 24 * 60;
 export const MAX_COST = 100000;
 

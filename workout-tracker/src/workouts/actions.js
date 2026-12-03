@@ -2,7 +2,7 @@ import {
   cleanDetails, cleanName, hasWatch, LIST_IDS, MAX_LIST_SIZE, sportOf, SPORT_IDS, tracks,
 } from '../../public/js/shared/sports.js';
 import {
-  DEFAULT_FEEL, FEEL_IDS, isDate, isEmoji, MAX_COST, MAX_ITEM, MAX_MINUTES, MAX_NAME, MAX_NOTE, MAX_PEOPLE,
+  DEFAULT_FEEL, FEEL_IDS, isDate, isEmoji, MAX_COST, MAX_INJURY, MAX_INJURY_DAYS, MAX_ITEM, MAX_MINUTES, MAX_NAME, MAX_NOTE, MAX_PEOPLE,
   MAX_PURCHASES, MAX_SESSIONS, pickPersonEmoji, WATCH_LIMITS,
 } from '../../public/js/shared/workouts.js';
 import { cleanText, findPerson, findPurchase, findSession, newId, sameName } from './state.js';
@@ -101,8 +101,11 @@ function sessionFields(sport, input) {
     avgHr: whole(input.avgHr, 'average heart rate', WATCH_LIMITS.avgHr.min, WATCH_LIMITS.avgHr.max),
     maxHr: whole(input.maxHr, 'max heart rate', WATCH_LIMITS.maxHr.min, WATCH_LIMITS.maxHr.max),
     calories: whole(input.calories, 'calories', WATCH_LIMITS.calories.min, WATCH_LIMITS.calories.max),
+    injury: cleanText(input.injury, MAX_INJURY),
+    injuryDays: whole(input.injuryDays, 'days off', 1, MAX_INJURY_DAYS),
     note: cleanText(input.note, MAX_NOTE, { multiline: true }),
   };
+  if (!fields.injury) fields.injuryDays = null; // days off what? there's no injury
   if (fields.avgHr != null && fields.maxHr != null && fields.maxHr < fields.avgHr) {
     throw new ActionError('max heart rate is lower than the average');
   }

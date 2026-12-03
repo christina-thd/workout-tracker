@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { describe, test } from 'node:test';
 import {
-  bucketize, emptyBuckets, feelMix, heartRates, inRange, partnerRecords, summarize, weekStreak,
+  bucketize, emptyBuckets, feelMix, heartRates, injured, inRange, partnerRecords, summarize, weekStreak,
 } from '../public/js/shared/stats.js';
 import { isDate } from '../public/js/shared/workouts.js';
 
@@ -15,7 +15,7 @@ let n = 0;
  */
 const session = (date, extra = {}) => ({
   id: String(++n), personId: 'p', sport: 'padel', date, minutes: 60, feel: 'good', cost: null, avgHr: null, maxHr: null,
-  calories: null, note: '', details: {}, createdAt: n, updatedAt: n, ...extra,
+  calories: null, injury: '', injuryDays: null, note: '', details: {}, createdAt: n, updatedAt: n, ...extra,
 });
 
 const TODAY = '2026-11-11'; // a Wednesday
@@ -112,6 +112,13 @@ test('partnerRecords: wins ÷ matches together, best first, more matches breakin
   ], 'result', 'partner');
   assert.deepEqual(records.map((r) => [r.name, r.win, r.played]), [['Lee', 3, 3], ['Jo', 3, 4], ['Maria', 2, 3], ['Nick', 1, 2]]);
   assert.equal(records[2].ratio, 2 / 3);
+});
+
+test('injured lists only sessions with an injury, newest first', () => {
+  const list = injured([
+    session('2026-10-14', { injury: 'Twisted ankle' }), session('2026-11-01'), session('2026-12-02', { injury: 'Sore knee' }),
+  ]);
+  assert.deepEqual(list.map((s) => s.injury), ['Sore knee', 'Twisted ankle']);
 });
 
 test('feelMix counts every feeling, in order', () => {

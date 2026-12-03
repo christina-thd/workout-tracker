@@ -1,8 +1,8 @@
 // A saved session at a glance, before choosing to edit it.
 import { escapeHtml } from '../shared/dom.js';
-import { dayLabel, duration, money } from '../shared/format.js';
+import { dayLabel, daysOff, duration, money } from '../shared/format.js';
 import { fieldShows, parseScore, partnerField, resultField, scoreField, tracks } from '../shared/sports.js';
-import { feelOf } from '../shared/workouts.js';
+import { feelOf, INJURY_EMOJI } from '../shared/workouts.js';
 import { emoji, sportIcon } from '../ui/emoji.js';
 import { sessionTitle } from './session-list.js';
 
@@ -45,6 +45,10 @@ export function sessionViewHtml({ sport, session, today, currency }) {
     .filter((f) => f.kind !== 'score' && f !== result && !titled.has(f) && fieldShows(f, details))
     .map((f) => [f.label, fieldValue(f, details)]);
   if (session.feel && tracks(sport, 'feel')) rows.unshift(['Felt', withEmoji(feelOf(session.feel))]);
+  if (session.injury) {
+    const label = session.injuryDays ? `${session.injury} · ${daysOff(session.injuryDays)}` : session.injury;
+    rows.unshift(['Injury', withEmoji({ emoji: INJURY_EMOJI, label })]);
+  }
   if (session.cost != null) rows.push(['Cost', escapeHtml(money(session.cost, currency))]);
   if (session.avgHr != null) rows.push(['Avg heart rate', `${session.avgHr} bpm`]);
   if (session.maxHr != null) rows.push(['Max heart rate', `${session.maxHr} bpm`]);

@@ -5,6 +5,7 @@
 - Better layout on PC
 - Clearer colors for how sessions felt
 - Cleaner charts on mobile
+- Log injuries in a session
 
 ## 1.2.1
 - Sports list shows the date of your last session

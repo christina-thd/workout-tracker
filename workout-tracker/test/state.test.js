@@ -63,6 +63,7 @@ test('odd saved data is repaired, unusable entries dropped', () => {
   assert.equal(s.feel, 'good');
   assert.equal(s.cost, null);
   assert.equal(s.avgHr, null);
+  assert.equal(s.injury, ''); // saved before injuries were logged
   assert.deepEqual(s.details, { type: 'match', partner: 'Sam' });
   assert.equal(s.createdAt, 5000);
 });

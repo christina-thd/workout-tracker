@@ -3,7 +3,7 @@ import { $, escapeHtml } from '../shared/dom.js';
 import { dayLabel, duration, plural } from '../shared/format.js';
 import { fieldShows, parseScore, partnerField, resultField, scoreField, tracks } from '../shared/sports.js';
 import { byNewest } from '../shared/stats.js';
-import { feelOf } from '../shared/workouts.js';
+import { feelOf, INJURY_EMOJI } from '../shared/workouts.js';
 import { emoji, sportIcon } from '../ui/emoji.js';
 import { groupByMonth } from './rows.js';
 
@@ -45,6 +45,7 @@ function sessionRow(sport, s, today) {
   if (sets) meta.push(`<span class="score">${sets.map(([a, b, ta, tb]) => `<span>${a}–${b}${ta != null ? `<small>(${ta}–${tb})</small>` : ''}</span>`).join('')}</span>`);
   // with no one to name in the title (snowboard), the place says which day it was
   if (!partnerField(sport) && s.details.venue) meta.push(`<span>${escapeHtml(String(s.details.venue))}</span>`);
+  if (s.injury) meta.push(`<span title="${escapeHtml(s.injury)}">${emoji(INJURY_EMOJI, 'Injury')}</span>`);
   const outcome = result ? s.details[result.key] : null;
   const label = outcome ? optionOf(sport, s, result.key)?.label : null;
   return `<li><button type="button" class="row" data-session="${s.id}">

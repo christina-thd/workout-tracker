@@ -1,9 +1,10 @@
 // A person's dashboard for one sport: Stats, Sessions and Gear tabs.
 import { $, closest, escapeHtml } from '../shared/dom.js';
-import { compact, dayLabel, duration, hours, money, plural } from '../shared/format.js';
+import { compact, dayLabel, daysOff, duration, hours, money, plural } from '../shared/format.js';
 import { hasWatch, partnerField, resultField, tracks } from '../shared/sports.js';
-import { bucketize, feelMix, heartRates, inRange, partnerRecords, RANGES, summarize, weekStreak } from '../shared/stats.js';
-import { sportIcon } from '../ui/emoji.js';
+import { bucketize, feelMix, heartRates, injured, inRange, partnerRecords, RANGES, summarize, weekStreak } from '../shared/stats.js';
+import { INJURY_EMOJI } from '../shared/workouts.js';
+import { emoji, sportIcon } from '../ui/emoji.js';
 import { icon } from '../ui/icons.js';
 import { columnChart, legend, lineChart, splitBar, wireTooltips } from './charts.js';
 import { renderGear } from './gear-list.js';
@@ -56,6 +57,18 @@ function partnerBars(records) {
       <span class="partner-value">${percent}% <span class="partner-count">· ${r.win} of ${r.played}</span></span>
     </li>`;
   }).join('')}</ul>`;
+}
+
+const MAX_INJURIES = 5;
+
+/** The latest injuries: what, when, and how long it kept you off; each opens its session. */
+function injuryRows(sessions, today) {
+  return `<ul class="injuries">${sessions.slice(0, MAX_INJURIES).map((s) => `<li>
+    <button type="button" class="injury" data-session="${s.id}">${emoji(INJURY_EMOJI)}
+      <span class="injury-main"><span class="injury-name">${escapeHtml(s.injury)}</span>
+        <span class="injury-date">${icon('calendar')}${escapeHtml(dayLabel(s.date, today))}</span></span>
+      ${s.injuryDays ? `<span class="injury-off">${escapeHtml(daysOff(s.injuryDays))}</span>` : ''}${icon('forward')}
+    </button></li>`).join('')}</ul>`;
 }
 
 /**
@@ -170,6 +183,10 @@ function renderStats({ sport, sessions, purchases, range, today, currency }) {
       : emptyChart('No sessions in this range yet.')));
   }
 
+  // rare, so only shown when there are some
+  const hurt = injured(shown);
+  if (hurt.length) cards.push(chartCard('Injuries', `${hurt.length} ${hurt.length === 1 ? 'injury' : 'injuries'}`, injuryRows(hurt, today)));
+
   if (result) {
     // won, drawn, lost: only the outcomes the sport has (basketball has no draws)
     const outcomes = ['win', 'draw', 'loss']
@@ -221,10 +238,12 @@ export function wireDashboard({ onTab, onRange, onOpenSession, onOpenPurchase, o
     const button = closest(e, '[data-range]');
     if (button) onRange(button.dataset.range);
   });
-  $('sessionList').addEventListener('click', (e) => {
-    const row = closest(e, '[data-session]');
-    if (row) onOpenSession(row.dataset.session);
-  });
+  for (const list of [$('sessionList'), $('charts')]) {
+    list.addEventListener('click', (e) => {
+      const row = closest(e, '[data-session]');
+      if (row) onOpenSession(row.dataset.session);
+    });
+  }
   $('gearList').addEventListener('click', (e) => {
     const row = closest(e, '[data-purchase]');
     if (row) onOpenPurchase(row.dataset.purchase);
