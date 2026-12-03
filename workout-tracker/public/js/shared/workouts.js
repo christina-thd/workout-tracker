@@ -5,21 +5,25 @@
  *   hiddenSports: string[], createdAt: number }} Person
  *   hiddenSports: the sports they turned off (hidden, their data kept); new sports are on for everyone
  * @typedef {'chill' | 'good' | 'intense' | 'exhausting'} Feel
+ * @typedef {Partial<Record<'light' | 'intensive' | 'aerobic' | 'anaerobic' | 'vo2max', number>>} Zones
  * @typedef {{ id: string, personId: string, sport: string, date: string, minutes: number | null, feel: Feel | null,
- *   cost: number | null, avgHr: number | null, maxHr: number | null, calories: number | null, note: string,
- *   details: import('./sports.js').Details, createdAt: number, updatedAt: number }} Session
+ *   cost: number | null, avgHr: number | null, maxHr: number | null, calories: number | null, injury: string,
+ *   zones: Zones | null, injuryDays: number | null, note: string, details: import('./sports.js').Details,
+ *   createdAt: number, updatedAt: number }} Session
+ *   zones: minutes in each heart-rate zone, as the watch shows them; only the zones entered, null for none
  *   date is a local calendar day with no time zone; cost null means not entered, 0 means free; minutes and feel are
- *   null for a sport that doesn't track them (sports.js `tracks`)
+ *   null for a sport that doesn't track them (sports.js `tracks`); injury is what got hurt, '' for nothing;
+ *   injuryDays: how many days it kept you off, null if not entered
  * @typedef {{ id: string, personId: string, sport: string, date: string, item: string, category: string,
  *   cost: number, note: string, createdAt: number, updatedAt: number }} Purchase
  */
 
 /** Easiest to hardest; pickers and charts use this order. */
 export const FEELS = Object.freeze([
-  { id: 'chill', emoji: '😌', label: 'Chill' },
-  { id: 'good', emoji: '🙂', label: 'Good' },
-  { id: 'intense', emoji: '🔥', label: 'Intense' },
-  { id: 'exhausting', emoji: '🥵', label: 'Exhausting' },
+  { id: 'chill', icon: 'smile', label: 'Chill' },
+  { id: 'good', icon: 'thumb', label: 'Good' },
+  { id: 'intense', icon: 'flame', label: 'Intense' },
+  { id: 'exhausting', icon: 'battery', label: 'Exhausting' },
 ]);
 export const FEEL_IDS = Object.freeze(FEELS.map((f) => f.id));
 export const DEFAULT_FEEL = 'good';
@@ -33,6 +37,9 @@ export const MAX_PEOPLE = 20;
 export const MAX_SESSIONS = 20000;
 export const MAX_PURCHASES = 5000;
 export const MAX_ITEM = 80;
+export const MAX_INJURY = 80;
+export const MAX_INJURY_DAYS = 365;
+export const INJURY_ICON = 'bandage';
 export const MAX_MINUTES = 24 * 60;
 export const MAX_COST = 100000;
 
@@ -42,6 +49,34 @@ export const WATCH_LIMITS = Object.freeze({
   maxHr: { min: 30, max: 250 },
   calories: { min: 0, max: 10000 },
 });
+
+/** Heart-rate zones, easiest to hardest, as smartwatches name them after a session. */
+export const ZONES = Object.freeze([
+  { id: 'light', label: 'Light' },
+  { id: 'intensive', label: 'Intensive' },
+  { id: 'aerobic', label: 'Aerobic' },
+  { id: 'anaerobic', label: 'Anaerobic' },
+  { id: 'vo2max', label: 'VO2 max' },
+]);
+
+/**
+ * Minutes per zone, keeping only whole minutes in range; null when none are left.
+ * @param {unknown} raw
+ * @param {(id: string, value: unknown) => void} [bad]  called for a value that isn't kept
+ * @returns {Zones | null}
+ */
+export function cleanZones(raw, bad = () => {}) {
+  if (!raw || typeof raw !== 'object') return null;
+  /** @type {Record<string, number>} */
+  const zones = {};
+  for (const { id } of ZONES) {
+    const value = raw[id];
+    if (value == null || value === '') continue;
+    if (Number.isInteger(value) && value >= 0 && value <= MAX_MINUTES) zones[id] = value;
+    else bad(id, value);
+  }
+  return Object.keys(zones).length ? zones : null;
+}
 
 export const DURATIONS = Object.freeze([60, 90, 120, 180]);
 

@@ -2,7 +2,7 @@
 import { sendAction } from '../shared/api.js';
 import { $, closest, escapeHtml } from '../shared/dom.js';
 import { SPORTS, sportsFor } from '../shared/sports.js';
-import { sportIcon } from '../ui/emoji.js';
+import { sportIcon } from '../ui/symbols.js';
 import { createSheet } from '../ui/sheet.js';
 import { toastError } from '../ui/toast.js';
 

@@ -1,22 +1,27 @@
-// A person's dashboard for one sport: Stats, Sessions and Gear tabs.
+// A person's dashboard for one sport: Stats, Sessions, Gear and Insights tabs.
 import { $, closest, escapeHtml } from '../shared/dom.js';
-import { compact, dayLabel, duration, hours, money, plural } from '../shared/format.js';
-import { hasWatch, partnerField, resultField, tracks } from '../shared/sports.js';
-import { bucketize, feelMix, heartRates, inRange, partnerRecords, RANGES, summarize, weekStreak } from '../shared/stats.js';
-import { sportIcon } from '../ui/emoji.js';
+import { compact, dayLabel, daysOff, duration, hours, money, plural } from '../shared/format.js';
+import { hasInsights, hasWatch, needsTime, partnerField, resultField, tracks } from '../shared/sports.js';
+import { bucketize, feelMix, heartRates, injured, inRange, partnerRecords, RANGES, summarize, weekStreak, zoneMix } from '../shared/stats.js';
+import { INJURY_ICON } from '../shared/workouts.js';
 import { icon } from '../ui/icons.js';
-import { columnChart, legend, lineChart, splitBar, wireTooltips } from './charts.js';
+import { sportIcon, symbol } from '../ui/symbols.js';
+import { chartCard, chartWidth, columnChart, emptyChart, legend, lineChart, splitBar, tile, wireTooltips } from './charts.js';
 import { renderGear } from './gear-list.js';
+import { renderInsights } from './insights-view.js';
 import { renderSessions, sessionTitle } from './session-list.js';
 
 /** @typedef {import('../shared/workouts.js').Session} Session */
 /** @typedef {import('../shared/workouts.js').Purchase} Purchase */
 /** @typedef {import('../shared/sports.js').Sport} Sport */
 
-export const TABS = Object.freeze(['stats', 'sessions', 'gear']);
+export const TABS = Object.freeze(['stats', 'sessions', 'gear', 'insights']);
 
-/** The tab to show: Stats instead of Gear for a sport without gear (a workout). */
-export const tabFor = (sport, tab) => (tab === 'gear' && !sport.gear.length ? 'stats' : tab);
+/** Whether the sport has this tab: Gear needs gear kinds, Insights can be turned off (sports.js). */
+const hasTab = (sport, tab) => (tab === 'gear' ? sport.gear.length > 0 : tab === 'insights' ? hasInsights(sport) : true);
+
+/** The tab to show: Stats instead of one the sport doesn't have (a workout's Gear, basketball's Insights). */
+export const tabFor = (sport, tab) => (hasTab(sport, tab) ? tab : 'stats');
 
 // chart colors are CSS tokens, resolved by the browser when drawn (reading them up front can run before the
 // stylesheet has loaded, e.g. on iPhone, and leave every chart black)
@@ -31,31 +36,46 @@ const COLORS = {
   draw: css('--series-neutral'),
   loss: css('--series-loss'),
   feels: { chill: css('--feel-chill'), good: css('--feel-good'), intense: css('--feel-intense'), exhausting: css('--feel-exhausting') },
+  zone: (id) => css(`--zone-${id}`),
 };
-const LIGHT_FEELS = new Set(['intense', 'exhausting']); // need dark text
-
-function tile(label, iconName, value, sub) {
-  return `<div class="tile"><span class="tile-label">${icon(iconName)}${escapeHtml(label)}</span>
-    <span class="tile-value">${escapeHtml(value)}</span><span class="tile-sub">${escapeHtml(sub)}</span></div>`;
-}
-
-function chartCard(title, sub, body) {
-  return `<article class="chart"><div class="chart-head"><h3 class="chart-title">${escapeHtml(title)}</h3>
-    <span class="chart-sub">${escapeHtml(sub)}</span></div><div class="chart-plot">${body}</div></article>`;
-}
-const emptyChart = (text) => `<p class="chart-empty">${escapeHtml(text)}</p>`;
+const LIGHT_FEELS = new Set(['chill', 'good', 'intense']); // need dark text
 
 /** One row per partner: name, a bar for the share of matches won together, and the numbers. */
 function partnerBars(records) {
-  return `<ul class="partners">${records.map((r) => {
+  return `<ul class="bar-rows">${records.map((r) => {
     const percent = Math.round(r.ratio * 100);
     const tip = `${r.name}\n${r.win}W · ${r.loss}L${r.draw ? ` · ${r.draw}D` : ''} in ${r.played} ${r.played === 1 ? 'match' : 'matches'}`;
-    return `<li class="partner" data-tip="${escapeHtml(tip)}">
-      <span class="partner-name">${escapeHtml(r.name)}</span>
-      <span class="partner-track"><span class="partner-bar" style="width:${percent}%;background:${COLORS.win}"></span></span>
-      <span class="partner-value">${percent}% <span class="partner-count">· ${r.win} of ${r.played}</span></span>
+    return `<li class="bar-row" data-tip="${escapeHtml(tip)}">
+      <span class="bar-name">${escapeHtml(r.name)}</span>
+      <span class="bar-track"><span class="bar-fill" style="width:${percent}%;background:${COLORS.win}"></span></span>
+      <span class="bar-value">${percent}% <span class="bar-count">· ${r.win} of ${r.played}</span></span>
     </li>`;
   }).join('')}</ul>`;
+}
+
+/** One row per zone, easiest first: its name, a bar for its share of the time, and the minutes. */
+function zoneBars(zones, total) {
+  const most = Math.max(...zones.map((z) => z.minutes));
+  return `<ul class="bar-rows">${zones.map((z) => {
+    const share = Math.round((z.minutes / total) * 100);
+    return `<li class="bar-row" data-tip="${escapeHtml(`${z.label}\n${duration(z.minutes)} · ${share}% of the time`)}">
+      <span class="bar-name">${escapeHtml(z.label)}</span>
+      <span class="bar-track">${z.minutes ? `<span class="bar-fill" style="width:${(z.minutes / most) * 100}%;background:${COLORS.zone(z.id)}"></span>` : ''}</span>
+      <span class="bar-value">${z.minutes ? duration(z.minutes) : '–'} <span class="bar-count">· ${share}%</span></span>
+    </li>`;
+  }).join('')}</ul>`;
+}
+
+const MAX_INJURIES = 5;
+
+/** The latest injuries: what, when, and how long it kept you off; each opens its session. */
+function injuryRows(sessions, today) {
+  return `<ul class="injuries">${sessions.slice(0, MAX_INJURIES).map((s) => `<li>
+    <button type="button" class="injury" data-session="${s.id}">${symbol(INJURY_ICON)}
+      <span class="injury-main"><span class="injury-name">${escapeHtml(s.injury)}</span>
+        <span class="injury-date">${icon('calendar')}${escapeHtml(dayLabel(s.date, today))}</span></span>
+      ${s.injuryDays ? `<span class="injury-off">${escapeHtml(daysOff(s.injuryDays))}</span>` : ''}${icon('forward')}
+    </button></li>`).join('')}</ul>`;
 }
 
 /**
@@ -66,7 +86,7 @@ export function renderDashboard({ sport, tab, sessions, purchases, range, today,
   $('sportButton').innerHTML = `${icon('back')}${sportIcon(sport)}<span>${escapeHtml(sport.name)}</span>`;
   for (const button of $('viewTabs').querySelectorAll('[data-tab]')) {
     if (!(button instanceof HTMLElement)) continue;
-    button.hidden = button.dataset.tab === 'gear' && !sport.gear.length;
+    button.hidden = !hasTab(sport, button.dataset.tab);
     button.classList.toggle('selected', button.dataset.tab === tab);
     button.setAttribute('aria-selected', String(button.dataset.tab === tab));
   }
@@ -77,6 +97,7 @@ export function renderDashboard({ sport, tab, sessions, purchases, range, today,
 
   if (tab === 'sessions') return renderSessions({ sport, sessions, today });
   if (tab === 'gear') return renderGear({ sport, purchases, today, currency });
+  if (tab === 'insights') return renderInsights({ sport, sessions, today });
   renderStats({ sport, sessions, purchases, range, today, currency });
 }
 
@@ -94,12 +115,13 @@ function renderStats({ sport, sessions, purchases, range, today, currency }) {
   // ----- tiles -----
   const streak = weekStreak(sessions, today);
   const spent = sum.cost + sum.gear;
-  // what the sport tracks decides the tiles and charts (a workout: just sessions and the streak)
-  const timed = tracks(sport, 'time');
+  // what the sport tracks decides the tiles and charts (a workout: sessions, the streak, and its time if logged)
+  const timed = needsTime(sport);
   const costs = tracks(sport, 'cost') || sport.gear.length > 0;
   const tiles = [tile('Sessions', 'calendar', String(sum.count), perRange)];
-  if (timed) {
-    tiles.push(tile('Time played', 'clock', sum.count ? duration(sum.minutes) : '0h', sum.count ? `${duration(sum.minutes / sum.count)} a session` : perRange));
+  if (tracks(sport, 'time')) {
+    tiles.push(tile(timed ? 'Time played' : 'Time', 'clock', sum.timedCount ? duration(sum.minutes) : '0h',
+      sum.timedCount ? `${duration(sum.minutes / sum.timedCount)} a session` : perRange));
   }
   if (costs) {
     tiles.push(tile('Spent', 'coin', money(Math.round(spent * 100) / 100, currency),
@@ -117,8 +139,7 @@ function renderStats({ sport, sessions, purchases, range, today, currency }) {
 
   // ----- charts -----
   const charts = $('charts');
-  const columns = matchMedia('(min-width: 900px)').matches ? 2 : 1;
-  const width = Math.max(240, Math.floor((charts.clientWidth - (columns - 1) * 12) / columns) - 30);
+  const width = chartWidth(charts);
   const buckets = bucketize(shown, range, today, bought);
   const cards = [];
 
@@ -165,11 +186,21 @@ function renderStats({ sport, sessions, purchases, range, today, currency }) {
     const feels = feelMix(shown);
     cards.push(chartCard('How it felt', plural(sum.count, 'session'), sum.count
       ? splitBar({
-        width,
-        parts: feels.map((f) => ({ name: f.label, emoji: f.emoji, count: f.count, color: COLORS.feels[f.id], light: LIGHT_FEELS.has(f.id), tip: f.label })),
+        parts: feels.map((f) => ({ name: f.label, icon: f.icon, count: f.count, color: COLORS.feels[f.id], light: LIGHT_FEELS.has(f.id), tip: f.label })),
       })
       : emptyChart('No sessions in this range yet.')));
   }
+
+  // only once some sessions have zones from a watch
+  const mix = hasWatch(sport) ? zoneMix(shown) : null;
+  if (mix?.sessions) {
+    const total = mix.zones.reduce((sum, z) => sum + z.minutes, 0);
+    cards.push(chartCard('Heart-rate zones', `${plural(mix.sessions, 'session')} · ${duration(total)}`, zoneBars(mix.zones, total)));
+  }
+
+  // rare, so only shown when there are some
+  const hurt = injured(shown);
+  if (hurt.length) cards.push(chartCard('Injuries', `${hurt.length} ${hurt.length === 1 ? 'injury' : 'injuries'}`, injuryRows(hurt, today)));
 
   if (result) {
     // won, drawn, lost: only the outcomes the sport has (basketball has no draws)
@@ -178,7 +209,6 @@ function renderStats({ sport, sessions, purchases, range, today, currency }) {
       .filter(Boolean);
     cards.push(chartCard('Results', sum.played ? `${sum.winRate}% won` : '', sum.played
       ? splitBar({
-        width,
         parts: outcomes.map((o) => ({ name: o.label, count: sum.results[o.id], color: COLORS[o.id], tip: o.label })),
       })
       : emptyChart('Add your results to see how you do.')));
@@ -223,10 +253,12 @@ export function wireDashboard({ onTab, onRange, onOpenSession, onOpenPurchase, o
     const button = closest(e, '[data-range]');
     if (button) onRange(button.dataset.range);
   });
-  $('sessionList').addEventListener('click', (e) => {
-    const row = closest(e, '[data-session]');
-    if (row) onOpenSession(row.dataset.session);
-  });
+  for (const list of [$('sessionList'), $('charts')]) {
+    list.addEventListener('click', (e) => {
+      const row = closest(e, '[data-session]');
+      if (row) onOpenSession(row.dataset.session);
+    });
+  }
   $('gearList').addEventListener('click', (e) => {
     const row = closest(e, '[data-purchase]');
     if (row) onOpenPurchase(row.dataset.purchase);

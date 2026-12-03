@@ -5,9 +5,11 @@ Log your workouts and sports, what you buy for them, and see how you're doing, f
 ## Features
 
 - A profile per user in the house, with the sports they choose
-- Sessions: duration, how it felt, cost, notes and smartwatch numbers
+- Sessions: duration, how it felt, cost, notes, injuries and smartwatch numbers (heart rate, zones, calories)
 - Gear purchases, counted in your spending
 - Stats and charts for the last month, 3 months, year or all time
+- Insights: tips from your own stats
+- A year overview of all your sports together
 
 ## Sports
 

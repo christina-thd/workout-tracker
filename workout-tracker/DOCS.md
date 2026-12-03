@@ -38,9 +38,10 @@ session of that sport. Every session has:
 |-------|-|
 | **Date** | the day of the session |
 | **Minutes** | how long; **1h**, **1h 30m**, **2h** and **3h** fill it in (some sports have their own) |
-| **How did it feel?** | 😌 Chill, 🙂 Good, 🔥 Intense or 🥵 Exhausting |
+| **How did it feel?** | Chill, Good, Intense or Exhausting |
 | **Cost** | what the session cost you, in the add-on's currency; leave it empty if you don't know |
-| **Smartwatch** | average and max heart rate (bpm) and calories, as your watch shows them after the session (not every sport) |
+| **Smartwatch** | average and max heart rate (bpm), calories, and minutes in each heart-rate zone (Light, Intensive, Aerobic, Anaerobic, VO2 max), as your watch shows them after the session (not every sport) |
+| **Injury** | tap **Injury** to note anything that got hurt, like a sore knee, and how many days it kept you off; the session gets a plaster icon in the list, and Stats lists your latest injuries |
 | **Notes** | anything else: what went well, what to work on |
 
 The sport's own details come between them (see [Sports](#sports)), and some sports leave fields out. Only the date
@@ -48,8 +49,8 @@ and minutes are needed.
 
 Closing a session (or a purchase) with changes you haven't saved asks first: **Keep editing** or **Discard**.
 
-Tap a session on the **Sessions** tab to change it, or delete it: tap **Delete**, then **Tap again to delete** within
-a few seconds (so it can't happen by accident). The message at the bottom still offers **Undo** for a few seconds.
+Tap a session on the **Sessions** tab to see all of it. **Edit** at the top lets you change it, or delete it: tap
+**Delete**, then **Tap again to delete** within a few seconds (so it can't happen by accident). The message at the bottom still offers **Undo** for a few seconds.
 Purchases, and names on your lists (× then **Remove?**), work the same way.
 
 ## Players, clubs and places
@@ -73,10 +74,34 @@ Pick the range: **Month** (the last 5 weeks), **3 months**, **Year** or **All**.
 - **Time played** and **Spending:** a bar per week (Month, 3 months) or per month (Year, All; per year after two
   years). Spending stacks what sessions cost and what gear cost.
 - **How it felt:** how your sessions split up.
+- **Heart-rate zones:** time in each zone, once your sessions have them (smartwatch sports).
+- **Injuries:** your latest, with the days they kept you off; tap one to open its session. Only when there are some.
 - **Heart rate:** average and max, session by session.
 
 Sports can add their own (see [Sports](#sports)). Point at a bar or a point (or tap it on a phone) to see its numbers.
 The sessions themselves are on the **Sessions** tab, newest first, by month.
+
+## Insights
+
+The **Insights** tab has short tips from your own sessions, worked out in the add-on itself:
+
+- **Best partner** and **where you win** (court, surface or club), once you have 5 matches in each to compare.
+- **Time for an easy one** after 3 hard sessions in a row, and a note on **injuries** when there are 2 in 30 days.
+- **Keep your streak going** when this week has no session yet, **more or less play** than the 30 days before, and
+  whether your **heart-rate zones** are almost all easy or mostly hard.
+
+A tip only shows when your data backs it up, so a new sport starts with none. Basketball and snowboard have no
+Insights tab.
+
+## Year overview
+
+The chart button next to ⚙ on your sports opens the **Year overview**: all the sports you have on, together.
+
+- **Sessions**, **time**, **active weeks** (with your best run of weeks in a row) and what you **spent**.
+- **Sessions by month**, one color per sport.
+- **Highlights**: your busiest month, matches won and injuries.
+
+Earlier years show up as buttons at the top once you have sessions in them.
 
 ## Sports
 
@@ -86,7 +111,7 @@ A padel session also has:
 
 | Field | |
 |-------|-|
-| **Session** | 🏆 Match or 🎯 Training |
+| **Session** | Match or Training |
 | **Score** | for a match, set by set (see below) |
 | **Result** | Won, Lost or Draw (e.g. a set each when the court time ran out); filled in from the score |
 | **Partner**, **Opponents** | who you played with and against, from your players |
@@ -130,17 +155,15 @@ your doubles matches.
 
 ### Basketball
 
-Kept simple: no score, club or partner. A basketball session also has:
+Kept simple: no score, club, partner or cost, and no Gear tab. A basketball session also has:
 
 | Field | |
 |-------|-|
-| **Session** | 🎯 Practice (the default) or 🏆 Game |
+| **Session** | Practice (the default) or Game |
 | **Result** | for a game: Won or Lost |
 | **Court** | indoor or outdoor (remembered from your last session) |
 
 **Stats.** Your games add the **Win rate** tile and the **Results** card.
-
-**Gear kinds:** ball, shoes, clothing, bag, lessons, other.
 
 ### Snowboard
 
@@ -153,11 +176,12 @@ and a first session starts at 4h.
 
 ### Workout
 
-The simplest: just that you trained, and what. A workout is the **Date**, its **Focus** (🦵 Legs, the default,
-💪 Arms or 🏋️ Torso) and notes. No minutes, cost, how it felt or smartwatch, and no Gear tab.
+The simplest: just that you trained, and what. A workout is the **Date**, its **Focus** (Legs, the default,
+Arms or Torso) and notes, and **Minutes** if you want them (**30m**, **45m**, **1h** and **1h 30m** fill it in;
+tap the picked one again to clear it). No cost, how it felt or smartwatch, and no Gear tab.
 
-**Stats.** The **Sessions** and **Streak** tiles, and a **Sessions** chart: how many workouts per week (Month,
-3 months) or per month (Year, All).
+**Stats.** The **Sessions**, **Time** (from the workouts that have it) and **Streak** tiles, and a **Sessions** chart:
+how many workouts per week (Month, 3 months) or per month (Year, All).
 
 ## Phone and PC
 
@@ -168,7 +192,8 @@ To have it like an app on your phone, open the direct address `http://<your-home
 and choose **Add to Home Screen**. It works in the Home Assistant app too, from the sidebar. On a PC, press **n** to add
 a session (a purchase on the Gear tab) and Escape to close it.
 
-Emoji look the same on every phone and PC: they're drawn with [Twemoji](https://github.com/jdecked/twemoji)
+Sports, feelings and session options have the app's own icons, so they work without internet. Users' emoji look
+the same on every phone and PC: they're drawn with [Twemoji](https://github.com/jdecked/twemoji)
 (CC-BY 4.0), loaded from the internet. Without internet, each device's own emoji show instead.
 
 ## Install as an app on Android

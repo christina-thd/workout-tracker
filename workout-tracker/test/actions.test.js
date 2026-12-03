@@ -78,10 +78,38 @@ describe('sessions', () => {
     assert.deepEqual(state.people[0].places, ['Kaimaktsalan']);
   });
 
-  test('a workout keeps no minutes, feel or cost, and needs no minutes', () => {
+  test('an injury is kept on one trimmed line; none is an empty string', () => {
+    act(padel({ injury: '  Sore\n left   knee ' }));
+    act(padel());
+    assert.deepEqual(state.sessions.map((s) => s.injury), ['Sore left knee', '']);
+  });
+
+  test('days off are kept with an injury, dropped without one, and must be 1 to 365', () => {
+    act(padel({ injury: 'Sore knee', injuryDays: 10 }));
+    act(padel({ injuryDays: 4 }));
+    assert.deepEqual(state.sessions.map((s) => s.injuryDays), [10, null]);
+    for (const injuryDays of [0, 2.5, 400, '3']) {
+      assert.throws(() => act(padel({ injury: 'Sore knee', injuryDays })), ActionError, String(injuryDays));
+    }
+  });
+
+  test('heart-rate zones keep only the minutes entered, and only on a sport with a smartwatch', () => {
+    act(padel({ zones: { aerobic: 40, anaerobic: 12, vo2max: null, other: 5 } }));
+    act(padel({ zones: { light: '' } }));
+    act(padel({ sport: 'snowboard', minutes: 240, zones: { aerobic: 90 }, details: { venue: 'Kaimaktsalan' } }));
+    assert.deepEqual(state.sessions.map((s) => s.zones), [{ aerobic: 40, anaerobic: 12 }, null, null]);
+    for (const zones of [{ aerobic: -1 }, { vo2max: 2.5 }, { light: '10' }]) {
+      assert.throws(() => act(padel({ zones })), ActionError, JSON.stringify(zones));
+    }
+  });
+
+  test('a workout keeps no feel or cost, and its minutes only if given', () => {
     act({ type: 'addSession', personId, sport: 'workout', date: '2026-11-10', feel: 'intense', cost: 5, details: { focus: 'torso' } });
-    const [s] = state.sessions;
+    act({ type: 'addSession', personId, sport: 'workout', date: '2026-11-11', minutes: 45 });
+    const [s, timed] = state.sessions;
     assert.deepEqual([s.minutes, s.feel, s.cost, s.details.focus], [null, null, null, 'torso']);
+    assert.equal(timed.minutes, 45);
+    assert.throws(() => act({ type: 'addSession', personId, sport: 'workout', date: '2026-11-11', minutes: 0 }), ActionError);
   });
 
   test('bad values are refused and nothing changes', () => {

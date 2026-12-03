@@ -1,5 +1,5 @@
 // Dashboard numbers: range filtering, totals and chart series. Pure, so testable without a page.
-import { FEELS } from './workouts.js';
+import { FEELS, ZONES } from './workouts.js';
 
 /** @typedef {import('./workouts.js').Session} Session */
 /** @typedef {import('./workouts.js').Purchase} Purchase */
@@ -14,7 +14,7 @@ export const dayNumber = (day) => {
 export const dayString = (n) => new Date(n * DAY_MS).toISOString().slice(0, 10);
 
 /** Weeks start on Monday. */
-const weekStart = (n) => n - ((new Date(n * DAY_MS).getUTCDay() + 6) % 7);
+export const weekStart = (n) => n - ((new Date(n * DAY_MS).getUTCDay() + 6) % 7);
 
 function monthStart(day, months = 0) {
   const [y, m] = day.split('-').map(Number);
@@ -145,6 +145,7 @@ export function summarize(sessions, resultKey = null, purchases = []) {
   return {
     count: sessions.length,
     minutes: sessions.reduce((sum, s) => sum + (s.minutes ?? 0), 0),
+    timedCount: sessions.filter((s) => s.minutes != null).length, // time can be optional (a workout)
     cost: cents(costs.reduce((sum, s) => sum + s.cost, 0)),
     costCount: costs.length,
     gear: cents(purchases.reduce((sum, p) => sum + p.cost, 0)),
@@ -161,6 +162,18 @@ export function summarize(sessions, resultKey = null, purchases = []) {
 export function feelMix(sessions) {
   return FEELS.map((f) => ({ ...f, count: sessions.filter((s) => s.feel === f.id).length }));
 }
+
+/** Minutes in each heart-rate zone, summed, and how many sessions logged any. */
+export function zoneMix(sessions) {
+  const logged = sessions.filter((s) => s.zones);
+  return {
+    sessions: logged.length,
+    zones: ZONES.map((z) => ({ ...z, minutes: logged.reduce((sum, s) => sum + (s.zones[z.id] ?? 0), 0) })),
+  };
+}
+
+/** The sessions with an injury, newest first. */
+export const injured = (sessions) => sessions.filter((s) => s.injury).sort(byNewest);
 
 /** The latest `limit`, oldest first. */
 export function heartRates(sessions, limit = 40) {

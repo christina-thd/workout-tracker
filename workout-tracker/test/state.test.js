@@ -63,6 +63,18 @@ test('odd saved data is repaired, unusable entries dropped', () => {
   assert.equal(s.feel, 'good');
   assert.equal(s.cost, null);
   assert.equal(s.avgHr, null);
+  assert.equal(s.injury, ''); // saved before injuries were logged
   assert.deepEqual(s.details, { type: 'match', partner: 'Sam' });
   assert.equal(s.createdAt, 5000);
+});
+
+test('workouts are kept with or without minutes (their time is optional)', () => {
+  const state = normalizeState({
+    people: [{ id: 'a1', name: 'Alex' }],
+    sessions: [
+      { id: 'w1', personId: 'a1', sport: 'workout', date: '2026-11-10' },
+      { id: 'w2', personId: 'a1', sport: 'workout', date: '2026-11-11', minutes: 45 },
+    ],
+  }, 5000);
+  assert.deepEqual(state.sessions.map((s) => s.minutes), [null, 45]);
 });

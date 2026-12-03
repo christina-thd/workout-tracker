@@ -1,5 +1,17 @@
 # Changelog
 
+## 2.0.0
+- Sessions open as a summary, with an Edit button
+- Better layout on PC
+- Clearer colors for how sessions felt
+- Cleaner charts on mobile
+- Log injuries in a session
+- Heart-rate zones for smartwatch sports
+- Insights tab with tips from your stats
+- Optional time for workouts
+- Year overview page
+- New icons for sports and sessions
+
 ## 1.2.1
 - Sports list shows the date of your last session
 - Easier number pad for scores

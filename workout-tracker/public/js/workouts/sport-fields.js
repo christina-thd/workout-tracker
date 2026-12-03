@@ -3,7 +3,7 @@ import { closest, escapeHtml } from '../shared/dom.js';
 import {
   fieldShows, formatScore, isTiebreakSet, LISTS, MAX_GAMES, parseScore, partnerField, scoreResult,
 } from '../shared/sports.js';
-import { emoji } from '../ui/emoji.js';
+import { symbol } from '../ui/symbols.js';
 import { icon } from '../ui/icons.js';
 import { openMenu } from '../ui/menu.js';
 import { toastError } from '../ui/toast.js';
@@ -86,7 +86,7 @@ export function createSportFields({ root, getNames, addName }) {
     const chips = field.options.map((o) => {
       const on = details[field.key] === o.id;
       return `<button type="button" class="chip${on ? ' selected' : ''}" role="radio" aria-checked="${on}"
-        data-field="${field.key}" data-option="${o.id}">${o.emoji ? emoji(o.emoji) : ''}${escapeHtml(o.label)}</button>`;
+        data-field="${field.key}" data-option="${o.id}">${o.icon ? symbol(o.icon) : ''}${escapeHtml(o.label)}</button>`;
     }).join('');
     return `<div class="chips" role="radiogroup" aria-label="${escapeHtml(field.label)}">${chips}</div>`;
   }

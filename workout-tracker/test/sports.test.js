@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import {
-  cleanDetails, formatScore, hasWatch, opponentsOf, parseScore, partnerField, scoreResult, sportOf, tracks,
+  cleanDetails, formatScore, hasWatch, needsTime, opponentsOf, parseScore, partnerField, scoreResult, sportOf, tracks,
 } from '../public/js/shared/sports.js';
 
 const padel = sportOf('padel');
@@ -44,6 +44,8 @@ test('basketball is practice unless it is a game; only a game has a result, and 
   assert.deepEqual(cleanDetails(basketball, { type: 'game', result: 'loss' }), { type: 'game', result: 'loss' });
   assert.throws(() => cleanDetails(basketball, { type: 'game', result: 'draw' }));
   assert.equal(partnerField(basketball), null);
+  assert.equal(tracks(basketball, 'cost'), false);
+  assert.equal(basketball.gear.length, 0);
 });
 
 test('snowboard: just the place, and no smartwatch', () => {
@@ -53,12 +55,13 @@ test('snowboard: just the place, and no smartwatch', () => {
   assert.equal(hasWatch(sportOf('padel')), true);
 });
 
-test('workout: just the focus; no time, feel, cost, smartwatch or gear', () => {
+test('workout: the focus and, if you like, its time; no feel, cost, smartwatch or gear', () => {
   const workout = sportOf('workout');
   assert.deepEqual(cleanDetails(workout, {}), { focus: 'legs' });
   assert.deepEqual(cleanDetails(workout, { focus: 'arms' }), { focus: 'arms' });
-  for (const what of /** @type {const} */ (['time', 'feel', 'cost', 'watch'])) assert.equal(tracks(workout, what), false, what);
-  assert.equal(tracks(sportOf('padel'), 'time'), true);
+  for (const what of /** @type {const} */ (['feel', 'cost', 'watch'])) assert.equal(tracks(workout, what), false, what);
+  assert.deepEqual([tracks(workout, 'time'), needsTime(workout)], [true, false]);
+  assert.deepEqual([tracks(sportOf('padel'), 'time'), needsTime(sportOf('padel'))], [true, true]);
   assert.equal(workout.gear.length, 0);
 });
 

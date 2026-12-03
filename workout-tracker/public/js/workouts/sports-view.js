@@ -3,7 +3,7 @@ import { $, closest, escapeHtml } from '../shared/dom.js';
 import { duration, plural, shortDay } from '../shared/format.js';
 import { LISTS, sportsFor, tracks } from '../shared/sports.js';
 import { byNewest } from '../shared/stats.js';
-import { sportIcon } from '../ui/emoji.js';
+import { sportIcon } from '../ui/symbols.js';
 import { icon } from '../ui/icons.js';
 import { renderPersonChip } from './person-chip.js';
 
@@ -21,7 +21,7 @@ export function renderSports({ person, sessions, today }) {
         .filter(Boolean).join(' · ')
       : 'Nothing logged yet';
     return `<button type="button" class="sport-row" role="listitem" data-sport="${sport.id}">
-      <span class="sport-emoji">${sportIcon(sport)}</span>
+      <span class="sport-symbol">${sportIcon(sport)}</span>
       <span class="sport-text"><span class="sport-name">${escapeHtml(sport.name)}</span><span class="sport-summary">${escapeHtml(summary)}</span></span>
       ${icon('forward')}
     </button>`;
@@ -30,8 +30,11 @@ export function renderSports({ person, sessions, today }) {
   $('openLists').innerHTML = `${icon('users')}<span>Players, clubs and places</span><span class="link-row-count">${names || ''}</span>${icon('forward')}`;
 }
 
-/** @param {{ onPick(sportId: string): void, onSwitchPerson(): void, onLists(): void, onChooseSports(): void }} handlers */
-export function wireSports({ onPick, onSwitchPerson, onLists, onChooseSports }) {
+/**
+ * @param {{ onPick(sportId: string): void, onSwitchPerson(): void, onLists(): void, onChooseSports(): void,
+ *   onYear(): void }} handlers
+ */
+export function wireSports({ onPick, onSwitchPerson, onLists, onChooseSports, onYear }) {
   $('sportList').addEventListener('click', (e) => {
     const row = closest(e, '[data-sport]');
     if (row) onPick(row.dataset.sport);
@@ -40,4 +43,6 @@ export function wireSports({ onPick, onSwitchPerson, onLists, onChooseSports }) 
   $('openLists').addEventListener('click', onLists);
   $('chooseSports').innerHTML = icon('settings');
   $('chooseSports').addEventListener('click', onChooseSports);
+  $('openYear').innerHTML = icon('chart');
+  $('openYear').addEventListener('click', onYear);
 }

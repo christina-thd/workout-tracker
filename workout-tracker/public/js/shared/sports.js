@@ -4,18 +4,21 @@
 // last session.
 
 /**
- * @typedef {{ id: string, label: string, emoji?: string }} Option
+ * @typedef {{ id: string, label: string, icon?: string }} Option
  * @typedef {{ key: string, label: string, when?: Record<string, string>, remember?: boolean }} BaseField
  * @typedef {BaseField & { kind: 'choice', options: readonly Option[], default?: string, result?: boolean }} ChoiceField
  * @typedef {BaseField & { kind: 'pick', list: 'players' | 'clubs' | 'places', count?: number, partner?: boolean }} PickField
  * @typedef {BaseField & { kind: 'score', sets: number, maxSets: number }} ScoreField
  * @typedef {ChoiceField | PickField | ScoreField} Field
- * @typedef {{ time?: boolean, feel?: boolean, cost?: boolean, watch?: boolean }} Tracks
- * @typedef {{ id: string, name: string, emoji: string, image?: string, fields: readonly Field[],
- *   gear: readonly Option[], tracks?: Tracks, durations?: readonly number[], defaultMinutes?: number }} Sport
- *   image: an icon of its own (relative to public/), for a sport Unicode has no emoji for; emoji is the text fallback;
+ * @typedef {{ time?: boolean | 'optional', feel?: boolean, cost?: boolean, watch?: boolean }} Tracks
+ *   time 'optional': a session may leave its minutes out
+ * @typedef {{ id: string, name: string, icon: string, fields: readonly Field[],
+ *   gear: readonly Option[], tracks?: Tracks, insights?: boolean, durations?: readonly number[],
+ *   defaultMinutes?: number }} Sport
+ *   icon: its symbol (ui/icons.js), which also sets its color (ui/symbols.js);
  *   tracks: which fields every session has this sport leaves out (false): its duration, how it felt, its cost, the
- *   smartwatch numbers; gear: [] for none (no Gear tab); durations: its quick picks, in minutes (default DURATIONS);
+ *   smartwatch numbers; gear: [] for none (no Gear tab); insights: false for no Insights tab;
+ *   durations: its quick picks, in minutes (default DURATIONS);
  *   defaultMinutes: a first session's length (default 90)
  * @typedef {Record<string, string | string[]>} Details
  */
@@ -35,8 +38,8 @@ export const MAX_LIST_SIZE = 200;
 const SESSION_TYPE = {
   key: 'type', label: 'Session', kind: 'choice', default: 'match',
   options: [
-    { id: 'match', label: 'Match', emoji: '🏆' },
-    { id: 'training', label: 'Training', emoji: '🎯' },
+    { id: 'match', label: 'Match', icon: 'trophy' },
+    { id: 'training', label: 'Training', icon: 'target' },
   ],
 };
 
@@ -60,8 +63,8 @@ const CLUB = { key: 'venue', label: 'Club', kind: 'pick', list: 'clubs', remembe
 const COURT = {
   key: 'court', label: 'Court', kind: 'choice', remember: true,
   options: [
-    { id: 'indoor', label: 'Indoor', emoji: '🏟️' },
-    { id: 'outdoor', label: 'Outdoor', emoji: '☀️' },
+    { id: 'indoor', label: 'Indoor', icon: 'hall' },
+    { id: 'outdoor', label: 'Outdoor', icon: 'sun' },
   ],
 };
 
@@ -83,8 +86,7 @@ export const SPORTS = Object.freeze([
   {
     id: 'padel',
     name: 'Padel',
-    emoji: '🎾',
-    image: 'img/sports/padel.svg',
+    icon: 'padel',
     fields: [
       SESSION_TYPE,
       SCORE,
@@ -99,8 +101,7 @@ export const SPORTS = Object.freeze([
   {
     id: 'tennis',
     name: 'Tennis',
-    emoji: '🎾',
-    image: 'img/sports/tennis.svg',
+    icon: 'tennis',
     fields: [
       SESSION_TYPE,
       {
@@ -132,13 +133,15 @@ export const SPORTS = Object.freeze([
   {
     id: 'basketball',
     name: 'Basketball',
-    emoji: '🏀',
+    icon: 'basketball',
+    tracks: { cost: false },
+    insights: false,
     fields: [
       {
         key: 'type', label: 'Session', kind: 'choice', default: 'practice',
         options: [
-          { id: 'practice', label: 'Practice', emoji: '🎯' },
-          { id: 'game', label: 'Game', emoji: '🏆' },
+          { id: 'practice', label: 'Practice', icon: 'target' },
+          { id: 'game', label: 'Game', icon: 'trophy' },
         ],
       },
       {
@@ -150,20 +153,14 @@ export const SPORTS = Object.freeze([
       },
       COURT,
     ],
-    gear: [
-      { id: 'ball', label: 'Ball' },
-      { id: 'shoes', label: 'Shoes' },
-      { id: 'clothing', label: 'Clothing' },
-      { id: 'bag', label: 'Bag' },
-      { id: 'lessons', label: 'Lessons' },
-      { id: 'other', label: 'Other' },
-    ],
+    gear: [],
   },
   {
     id: 'snowboard',
     name: 'Snowboard',
-    emoji: '🏂',
+    icon: 'snowboard',
     tracks: { watch: false },
+    insights: false,
     durations: [120, 180, 240, 360],
     defaultMinutes: 240,
     fields: [
@@ -182,19 +179,19 @@ export const SPORTS = Object.freeze([
     ],
   },
   {
-    // just that you trained, and what
+    // that you trained, what, and how long if you like
     id: 'workout',
     name: 'Workout',
-    emoji: '🏋️',
-    image: 'img/sports/workout.svg',
-    tracks: { time: false, feel: false, cost: false, watch: false },
+    icon: 'barbell',
+    tracks: { time: 'optional', feel: false, cost: false, watch: false },
+    durations: [30, 45, 60, 90],
     fields: [
       {
         key: 'focus', label: 'Focus', kind: 'choice', default: 'legs',
         options: [
-          { id: 'legs', label: 'Legs', emoji: '🦵' },
-          { id: 'arms', label: 'Arms', emoji: '💪' },
-          { id: 'torso', label: 'Torso', emoji: '🏋️' },
+          { id: 'legs', label: 'Legs', icon: 'foot' },
+          { id: 'arms', label: 'Arms', icon: 'dumbbell' },
+          { id: 'torso', label: 'Torso', icon: 'stretch' },
         ],
       },
     ],
@@ -228,6 +225,12 @@ export const scoreField = (sport) => sport?.fields.find((f) => f.kind === 'score
 export const tracks = (sport, what) => sport?.tracks?.[what] !== false;
 
 export const hasWatch = (sport) => tracks(sport, 'watch');
+
+/** Whether every session of the sport has its minutes (time tracked and not optional). */
+export const needsTime = (sport) => tracks(sport, 'time') && sport?.tracks?.time !== 'optional';
+
+/** Whether the sport has an Insights tab (all do unless `insights` is false). */
+export const hasInsights = (sport) => sport?.insights !== false;
 
 /** The teammate field, if the sport has one (padel; tennis doubles). */
 export const partnerField = (sport) => sport?.fields.find((f) => f.kind === 'pick' && f.partner) ?? null;

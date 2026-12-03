@@ -1,6 +1,26 @@
 // Dashboard SVG charts, drawn at display size so text stays the same size on any screen.
 import { $, escapeHtml } from '../shared/dom.js';
-import { emoji } from '../ui/emoji.js';
+import { icon } from '../ui/icons.js';
+import { symbol } from '../ui/symbols.js';
+
+/** A stat tile: label with an icon, a big value, and a small line under it. */
+export function tile(label, iconName, value, sub) {
+  return `<div class="tile"><span class="tile-label">${icon(iconName)}${escapeHtml(label)}</span>
+    <span class="tile-value">${escapeHtml(value)}</span><span class="tile-sub">${escapeHtml(sub)}</span></div>`;
+}
+
+/** A chart card: title, a short line on the right, then the chart (HTML). */
+export function chartCard(title, sub, body) {
+  return `<article class="chart"><div class="chart-head"><h3 class="chart-title">${escapeHtml(title)}</h3>
+    <span class="chart-sub">${escapeHtml(sub)}</span></div><div class="chart-plot">${body}</div></article>`;
+}
+export const emptyChart = (text) => `<p class="chart-empty">${escapeHtml(text)}</p>`;
+
+/** The width to draw a chart at, for one card in `container` (two columns on wide screens). */
+export function chartWidth(container) {
+  const columns = matchMedia('(min-width: 900px)').matches ? 2 : 1;
+  return Math.max(240, Math.floor((container.clientWidth - (columns - 1) * 12) / columns) - 30);
+}
 
 const PAD = { top: 20, right: 6, bottom: 22, left: 36 };
 
@@ -13,6 +33,18 @@ export function niceMax(max) {
 }
 
 const r1 = (n) => Math.round(n * 10) / 10;
+
+/** Width of a split bar's label as drawn (12px bold), to know what fits a part. */
+const measure = (() => {
+  let ctx = null;
+  return (text) => {
+    ctx ??= document.createElement('canvas').getContext('2d');
+    ctx.font = `700 12px ${getComputedStyle(document.body).fontFamily}`;
+    return ctx.measureText(text).width;
+  };
+})();
+const SPLIT_PAD = 10; // .split-part's padding, both sides
+const SPLIT_ICON = 20; // icon and its gap (.split-part .symbol)
 
 /** Rounded top, square bottom. */
 function columnPath(x, base, w, h) {
@@ -128,23 +160,24 @@ export function lineChart({ width, height = 180, points, series }) {
 
 /**
  * Horizontal parts-of-a-whole bar with a legend.
- * @param {{ width: number, parts: { name: string, emoji?: string, count: number, color: string, light?: boolean,
+ * @param {{ parts: { name: string, icon?: string, count: number, color: string, light?: boolean,
  *   tip: string }[] }} options
  *   light: light fill, so the text on it is dark
  */
-export function splitBar({ width, parts }) {
+export function splitBar({ parts }) {
   const total = parts.reduce((sum, p) => sum + p.count, 0);
   const shown = parts.filter((p) => p.count > 0);
-  const gaps = (shown.length - 1) * 2;
   const blocks = shown.map((p) => {
     const share = Math.round((p.count / total) * 100);
     const text = `${share}%`;
-    const fits = ((width - gaps) * p.count) / total >= text.length * 7.5 + 14;
-    return `<div class="split-part ${p.light ? 'light-fill' : 'dark-fill'}" style="flex-grow:${p.count};background:${p.color}"
-      data-tip="${escapeHtml(`${p.tip}\n${p.count} of ${total} · ${share}%`)}">${fits ? text : ''}</div>`;
+    // every part is at least wide enough for its icon and share, even a thin one
+    const minWidth = Math.ceil(measure(text)) + SPLIT_PAD + (p.icon ? SPLIT_ICON : 0);
+    const content = (p.icon ? symbol(p.icon) : '') + text;
+    return `<div class="split-part ${p.light ? 'light-fill' : 'dark-fill'}" style="flex:${p.count} 1 0;min-width:${minWidth}px;background:${p.color}"
+      data-tip="${escapeHtml(`${p.tip}\n${p.count} of ${total} · ${share}%`)}">${content}</div>`;
   }).join('');
   const legend = parts.map((p) =>
-    `<li><span class="swatch" style="background:${p.color}"></span>${p.emoji ? emoji(p.emoji) : ''}${escapeHtml(p.name)} <span class="count">${p.count}</span></li>`).join('');
+    `<li><span class="swatch" style="background:${p.color}"></span>${escapeHtml(p.name)} <span class="count">${p.count}</span></li>`).join('');
   return `<div class="split" role="img" aria-label="${escapeHtml(parts.map((p) => `${p.name}: ${p.count}`).join(', '))}">${blocks}</div>
     <ul class="legend">${legend}</ul>`;
 }

@@ -3,16 +3,20 @@
 A Home Assistant add-on for logging workouts and sports, for everyone in the house, with stats on how you're doing.
 
 <p>
-  <img src="images/sports.jpg" alt="Your sports, with sessions and time per sport" width="200">
-  <img src="images/stats.jpg" alt="Padel stats: sessions, time played, spending, win rate, heart rate and streak" width="200">
-  <img src="images/sessions.jpg" alt="Padel sessions by month, with scores and results" width="200">
-  <img src="images/gear.jpg" alt="Padel gear and what it cost" width="200">
+  <img src="images/sports.jpg" alt="Your sports, with sessions and time per sport" width="180">
+  <img src="images/stats.jpg" alt="Padel stats: sessions, time played, spending, win rate, heart rate and streak" width="180">
+  <img src="images/sessions.jpg" alt="Padel sessions by month, with scores and results" width="180">
+  <img src="images/gear.jpg" alt="Padel gear and what it cost" width="180">
+  <img src="images/year.jpg" alt="Year overview: sessions by month for every sport, with highlights" width="180">
 </p>
 
 - **Users:** everyone has their own sessions, gear and stats
-- **Sessions:** date, how long, how it felt, what it cost, notes, and your smartwatch's heart rate and calories
+- **Sessions:** date, how long, how it felt, what it cost, notes, injuries, and your smartwatch's heart rate, zones
+  and calories
 - **Gear:** what you buy for each sport, counted in your spending
 - **Stats:** time, spending, how sessions felt, heart rate and streaks, for the last month, 3 months, year or all time
+- **Insights:** tips from your own stats, like your best partner or when to take it easy
+- **Year overview:** all your sports' year together, month by month
 - **Phone and PC:** live on every screen, installable as an app
 
 ## Sports

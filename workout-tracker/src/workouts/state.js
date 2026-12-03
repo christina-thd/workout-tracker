@@ -1,9 +1,9 @@
 import { randomBytes } from 'node:crypto';
 import {
-  cleanDetails, cleanName, hasWatch, LISTS, MAX_LIST_SIZE, SPORT_IDS, sportOf, tracks,
+  cleanDetails, cleanName, hasWatch, LISTS, MAX_LIST_SIZE, needsTime, SPORT_IDS, sportOf, tracks,
 } from '../../public/js/shared/sports.js';
 import {
-  DEFAULT_FEEL, FEEL_IDS, isDate, isEmoji, MAX_COST, MAX_ITEM, MAX_MINUTES, MAX_NAME, MAX_NOTE, MAX_PEOPLE,
+  cleanZones, DEFAULT_FEEL, FEEL_IDS, isDate, isEmoji, MAX_COST, MAX_INJURY, MAX_INJURY_DAYS, MAX_ITEM, MAX_MINUTES, MAX_NAME, MAX_NOTE, MAX_PEOPLE,
   MAX_PURCHASES, MAX_SESSIONS, pickPersonEmoji, WATCH_LIMITS,
 } from '../../public/js/shared/workouts.js';
 
@@ -81,12 +81,12 @@ function normalizeSession(raw, now, personIds) {
   if (!raw || typeof raw !== 'object' || !personIds.has(raw.personId)) return null;
   const sport = sportOf(raw.sport);
   if (!sport || !isDate(raw.date)) return null;
-  // what the sport doesn't track is null; a timed sport's session needs its minutes
-  const timed = tracks(sport, 'time');
-  const minutes = timed ? wholeOrNull(raw.minutes, 1, MAX_MINUTES) : null;
-  if (timed && minutes == null) return null;
+  // what the sport doesn't track is null; a timed sport's session needs its minutes, unless they're optional
+  const minutes = tracks(sport, 'time') ? wholeOrNull(raw.minutes, 1, MAX_MINUTES) : null;
+  if (needsTime(sport) && minutes == null) return null;
   const createdAt = toTime(raw.createdAt, now);
   const watch = hasWatch(sport);
+  const injury = cleanText(raw.injury, MAX_INJURY);
   return {
     id: isId(raw.id) ? raw.id : newId(),
     personId: raw.personId,
@@ -98,6 +98,9 @@ function normalizeSession(raw, now, personIds) {
     avgHr: watch ? wholeOrNull(raw.avgHr, WATCH_LIMITS.avgHr.min, WATCH_LIMITS.avgHr.max) : null,
     maxHr: watch ? wholeOrNull(raw.maxHr, WATCH_LIMITS.maxHr.min, WATCH_LIMITS.maxHr.max) : null,
     calories: watch ? wholeOrNull(raw.calories, WATCH_LIMITS.calories.min, WATCH_LIMITS.calories.max) : null,
+    zones: watch ? cleanZones(raw.zones) : null,
+    injury,
+    injuryDays: injury ? wholeOrNull(raw.injuryDays, 1, MAX_INJURY_DAYS) : null,
     note: cleanText(raw.note, MAX_NOTE, { multiline: true }),
     details: cleanDetails(sport, raw.details, { strict: false }),
     createdAt,
