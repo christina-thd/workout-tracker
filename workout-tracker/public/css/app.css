@@ -717,4 +717,9 @@ input[type="date"].text-input { min-width: 0; -webkit-appearance: none; appearan
 @media (min-width: 900px) {
   .app { padding-left: 28px; padding-right: 28px; }
   .dash-head { margin-left: -28px; margin-right: -28px; padding-left: 28px; padding-right: 28px; }
+  /* cards keep their own height instead of stretching to their neighbour's */
+  .charts { align-items: start; }
+  /* full-width rows are hard to read: two per line */
+  .row-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .row-list > li { display: flex; }
 }

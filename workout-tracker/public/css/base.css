@@ -183,6 +183,21 @@ svg.icon-filled { fill: currentColor; stroke: none; }
 .sheet.dragging { transition: none; }
 [data-drag] { touch-action: none; }
 
+/* On a wide screen sheets are centered dialogs instead of rising from the bottom edge. */
+@media (min-width: 720px) and (min-height: 560px) {
+  .layer { justify-content: center; padding: 24px; }
+  .sheet {
+    max-height: calc(var(--viewport-height) - 48px);
+    border-radius: 22px;
+    border: 1px solid var(--line);
+    box-shadow: 0 30px 80px -20px rgb(0 0 0 / 0.85);
+    opacity: 0;
+    transform: translateY(18px) scale(0.98);
+    transition: transform 260ms var(--ease), opacity 200ms var(--ease);
+  }
+  .layer.open .sheet { opacity: 1; }
+}
+
 .grabber {
   flex: none;
   height: 22px;
@@ -196,6 +211,11 @@ svg.icon-filled { fill: currentColor; stroke: none; }
   margin: 9px auto 0;
   border-radius: 3px;
   background: var(--surface-3);
+}
+/* a dialog isn't dragged: no handle */
+@media (min-width: 720px) and (min-height: 560px) {
+  .grabber { height: 14px; }
+  .grabber::before { display: none; }
 }
 
 /* ----- toast ----- */
