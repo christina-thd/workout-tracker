@@ -40,7 +40,7 @@ session of that sport. Every session has:
 | **Minutes** | how long; **1h**, **1h 30m**, **2h** and **3h** fill it in (some sports have their own) |
 | **How did it feel?** | 😌 Chill, 🙂 Good, 🔥 Intense or 🥵 Exhausting |
 | **Cost** | what the session cost you, in the add-on's currency; leave it empty if you don't know |
-| **Smartwatch** | average and max heart rate (bpm) and calories, as your watch shows them after the session (not every sport) |
+| **Smartwatch** | average and max heart rate (bpm), calories, and minutes in each heart-rate zone (Light, Intensive, Aerobic, Anaerobic, VO2 max), as your watch shows them after the session (not every sport) |
 | **Injury** | tap **Injury** to note anything that got hurt, like a sore knee, and how many days it kept you off; the session gets a 🩹 in the list, and Stats lists your latest injuries |
 | **Notes** | anything else: what went well, what to work on |
 

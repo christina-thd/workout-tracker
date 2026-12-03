@@ -5,7 +5,7 @@ import { currencySymbol, duration } from '../shared/format.js';
 import { hasWatch, sportOf, tracks } from '../shared/sports.js';
 import { byNewest } from '../shared/stats.js';
 import {
-  DEFAULT_FEEL, DURATIONS, FEELS, isDate, localDate, MAX_INJURY_DAYS, MAX_MINUTES, WATCH_LIMITS,
+  DEFAULT_FEEL, DURATIONS, FEELS, isDate, localDate, MAX_INJURY_DAYS, MAX_MINUTES, WATCH_LIMITS, ZONES,
 } from '../shared/workouts.js';
 import { emoji, sportIcon } from '../ui/emoji.js';
 import { icon } from '../ui/icons.js';
@@ -23,7 +23,7 @@ import { sessionViewHtml } from './session-view.js';
 const input = (id) => /** @type {HTMLInputElement} */ ($(id));
 
 /** Copied back into addSession to undo a delete. */
-const LOGGED_FIELDS = ['personId', 'sport', 'date', 'minutes', 'feel', 'cost', 'avgHr', 'maxHr', 'calories', 'injury', 'injuryDays', 'note', 'details'];
+const LOGGED_FIELDS = ['personId', 'sport', 'date', 'minutes', 'feel', 'cost', 'avgHr', 'maxHr', 'calories', 'zones', 'injury', 'injuryDays', 'note', 'details'];
 
 /**
  * @param {{ getPeople(): Person[], getSessions(): Session[], getCurrency(): string }} options
@@ -44,6 +44,11 @@ export function createSessionSheet({ getPeople, getSessions, getCurrency }) {
     { key: 'maxHr', el: maxHr, name: 'max heart rate' },
     { key: 'calories', el: calories, name: 'calorie count' },
   ];
+  $('sessionZones').innerHTML = ZONES.map((z) => `<label class="field">
+      <span class="settings-label">${escapeHtml(z.label)}</span>
+      <input type="number" class="text-input" data-zone="${z.id}" min="0" max="${MAX_MINUTES}" step="1" inputmode="numeric" placeholder="min">
+    </label>`).join('');
+  const zoneInputs = ZONES.map((z) => ({ ...z, el: /** @type {HTMLInputElement} */ ($('sessionZones').querySelector(`[data-zone="${z.id}"]`)) }));
 
   /** @type {Sport | null} */
   let sport = null;
@@ -55,7 +60,7 @@ export function createSessionSheet({ getPeople, getSessions, getCurrency }) {
 
   /** All the sheet's values, to compare with when it opened. */
   const draft = () => JSON.stringify([date.value, minutes.value, feel, cost.value, avgHr.value, maxHr.value,
-    calories.value, injury.value, injuryDays.value, note.value, fields.draft]);
+    calories.value, zoneInputs.map((z) => z.el.value), injury.value, injuryDays.value, note.value, fields.draft]);
 
   const sheet = createSheet($('sessionLayer'), {
     onClose: () => /** @type {HTMLElement} */ (document.activeElement)?.blur?.(),
@@ -160,6 +165,17 @@ export function createSessionSheet({ getPeople, getSessions, getCurrency }) {
       setWatchOpen(true);
       return showError('The max heart rate is lower than the average.', maxHr), null;
     }
+    /** @type {Record<string, number>} */
+    const zones = {};
+    for (const { id, label, el } of hasWatch(sport) ? zoneInputs : []) {
+      const value = numberValue(el);
+      if (value == null) continue;
+      if (!(Number.isInteger(value) && value >= 0 && value <= MAX_MINUTES)) {
+        setWatchOpen(true);
+        return showError(`The ${label.toLowerCase()} zone is whole minutes.`, el), null;
+      }
+      zones[id] = value;
+    }
     const hurt = injury.value.trim();
     const daysOff = hurt ? numberValue(injuryDays) : null;
     if (daysOff != null && !(Number.isInteger(daysOff) && daysOff >= 1 && daysOff <= MAX_INJURY_DAYS)) {
@@ -171,7 +187,7 @@ export function createSessionSheet({ getPeople, getSessions, getCurrency }) {
     return {
       date: date.value, minutes: mins, feel: tracks(sport, 'feel') ? feel : null,
       cost: money == null ? null : Math.round(money * 100) / 100,
-      ...watch, injury: hurt, injuryDays: daysOff, note: note.value.trim(), details: fields.value,
+      ...watch, zones: Object.keys(zones).length ? zones : null, injury: hurt, injuryDays: daysOff, note: note.value.trim(), details: fields.value,
     };
   }
 
@@ -275,6 +291,7 @@ export function createSessionSheet({ getPeople, getSessions, getCurrency }) {
       avgHr.value = session?.avgHr == null ? '' : String(session.avgHr);
       maxHr.value = session?.maxHr == null ? '' : String(session.maxHr);
       calories.value = session?.calories == null ? '' : String(session.calories);
+      for (const { id, el } of zoneInputs) el.value = session?.zones?.[id] == null ? '' : String(session.zones[id]);
       injury.value = session?.injury ?? '';
       injuryDays.value = session?.injuryDays == null ? '' : String(session.injuryDays);
       note.value = session?.note ?? '';
@@ -285,7 +302,7 @@ export function createSessionSheet({ getPeople, getSessions, getCurrency }) {
       }
       form.querySelector('.field-row').classList.toggle('single', !tracks(sport, 'time'));
       $('watchToggle').hidden = !hasWatch(sport);
-      setWatchOpen(hasWatch(sport) && Boolean(session && (session.avgHr != null || session.maxHr != null || session.calories != null)));
+      setWatchOpen(hasWatch(sport) && Boolean(session && (session.avgHr != null || session.maxHr != null || session.calories != null || session.zones)));
       setInjuryOpen(Boolean(session?.injury));
 
       $('sessionTitle').innerHTML = `${sportIcon(sport)}<span>${escapeHtml(session ? `${sport.name} session` : `New ${sport.name.toLowerCase()} session`)}</span>`;

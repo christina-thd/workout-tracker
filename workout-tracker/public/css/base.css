@@ -37,6 +37,12 @@
   --feel-good: #fea92f;
   --feel-intense: #ed6b42;
   --feel-exhausting: #c92035;
+  /* heart-rate zones: one blue, light to dark as the effort rises (validated as an ordinal ramp) */
+  --zone-light: #b4d2f7;
+  --zone-intensive: #7fb2f0;
+  --zone-aerobic: #4f92e6;
+  --zone-anaerobic: #3474d2;
+  --zone-vo2max: #2a5cb4;
   --grid: #232a38;
   --axis: #343c4d;
 

@@ -2,7 +2,7 @@
 import { escapeHtml } from '../shared/dom.js';
 import { dayLabel, daysOff, duration, money } from '../shared/format.js';
 import { fieldShows, parseScore, partnerField, resultField, scoreField, tracks } from '../shared/sports.js';
-import { feelOf, INJURY_EMOJI } from '../shared/workouts.js';
+import { feelOf, INJURY_EMOJI, ZONES } from '../shared/workouts.js';
 import { emoji, sportIcon } from '../ui/emoji.js';
 import { sessionTitle } from './session-list.js';
 
@@ -53,6 +53,7 @@ export function sessionViewHtml({ sport, session, today, currency }) {
   if (session.avgHr != null) rows.push(['Avg heart rate', `${session.avgHr} bpm`]);
   if (session.maxHr != null) rows.push(['Max heart rate', `${session.maxHr} bpm`]);
   if (session.calories != null) rows.push(['Calories', `${session.calories} kcal`]);
+  const zones = ZONES.filter((z) => session.zones?.[z.id]);
   const shown = rows.filter(([, value]) => value);
 
   const when = [dayLabel(session.date, today), session.minutes != null && duration(session.minutes)].filter(Boolean).join(' · ');
@@ -64,5 +65,7 @@ export function sessionViewHtml({ sport, session, today, currency }) {
     </div>
     ${sets ? scoreHtml(sets) : ''}
     ${shown.length ? `<dl class="view-list">${shown.map(([label, value]) => `<div><dt>${escapeHtml(label)}</dt><dd>${value}</dd></div>`).join('')}</dl>` : ''}
+    ${zones.length ? `<div class="view-zones" role="group" aria-label="Heart-rate zones">${zones.map((z) =>
+    `<span class="view-zone"><small>${escapeHtml(z.label)}</small><b>${duration(session.zones[z.id])}</b></span>`).join('')}</div>` : ''}
     ${session.note ? `<p class="view-note">${escapeHtml(session.note)}</p>` : ''}`;
 }

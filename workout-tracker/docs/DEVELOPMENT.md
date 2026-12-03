@@ -83,7 +83,7 @@ The server validates and applies the action, saves, and broadcasts the new view 
 is on for everyone). Off only hides the sport (`sportsFor` in sports.js): its sessions and purchases stay, and the
 page goes back to the sports list if the sport it was on is turned off. At least one stays on.
 
-**Sessions** have what every sport has (`date`, `minutes`, `feel`, `cost`, `avgHr`, `maxHr`, `calories`, `injury`, `injuryDays`, `note`) and
+**Sessions** have what every sport has (`date`, `minutes`, `feel`, `cost`, `avgHr`, `maxHr`, `calories`, `zones`, `injury`, `injuryDays`, `note`) and
 the sport's own `details`. Dates are plain days (`YYYY-MM-DD`, the day as you'd say it), so time zones never move a
 session to another day. Money is rounded to cents; empty fields are `null`, not 0.
 

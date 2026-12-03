@@ -3,7 +3,7 @@ import {
   cleanDetails, cleanName, hasWatch, LISTS, MAX_LIST_SIZE, SPORT_IDS, sportOf, tracks,
 } from '../../public/js/shared/sports.js';
 import {
-  DEFAULT_FEEL, FEEL_IDS, isDate, isEmoji, MAX_COST, MAX_INJURY, MAX_INJURY_DAYS, MAX_ITEM, MAX_MINUTES, MAX_NAME, MAX_NOTE, MAX_PEOPLE,
+  cleanZones, DEFAULT_FEEL, FEEL_IDS, isDate, isEmoji, MAX_COST, MAX_INJURY, MAX_INJURY_DAYS, MAX_ITEM, MAX_MINUTES, MAX_NAME, MAX_NOTE, MAX_PEOPLE,
   MAX_PURCHASES, MAX_SESSIONS, pickPersonEmoji, WATCH_LIMITS,
 } from '../../public/js/shared/workouts.js';
 
@@ -99,6 +99,7 @@ function normalizeSession(raw, now, personIds) {
     avgHr: watch ? wholeOrNull(raw.avgHr, WATCH_LIMITS.avgHr.min, WATCH_LIMITS.avgHr.max) : null,
     maxHr: watch ? wholeOrNull(raw.maxHr, WATCH_LIMITS.maxHr.min, WATCH_LIMITS.maxHr.max) : null,
     calories: watch ? wholeOrNull(raw.calories, WATCH_LIMITS.calories.min, WATCH_LIMITS.calories.max) : null,
+    zones: watch ? cleanZones(raw.zones) : null,
     injury,
     injuryDays: injury ? wholeOrNull(raw.injuryDays, 1, MAX_INJURY_DAYS) : null,
     note: cleanText(raw.note, MAX_NOTE, { multiline: true }),

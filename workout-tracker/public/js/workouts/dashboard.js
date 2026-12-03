@@ -2,7 +2,7 @@
 import { $, closest, escapeHtml } from '../shared/dom.js';
 import { compact, dayLabel, daysOff, duration, hours, money, plural } from '../shared/format.js';
 import { hasWatch, partnerField, resultField, tracks } from '../shared/sports.js';
-import { bucketize, feelMix, heartRates, injured, inRange, partnerRecords, RANGES, summarize, weekStreak } from '../shared/stats.js';
+import { bucketize, feelMix, heartRates, injured, inRange, partnerRecords, RANGES, summarize, weekStreak, zoneMix } from '../shared/stats.js';
 import { INJURY_EMOJI } from '../shared/workouts.js';
 import { emoji, sportIcon } from '../ui/emoji.js';
 import { icon } from '../ui/icons.js';
@@ -32,6 +32,7 @@ const COLORS = {
   draw: css('--series-neutral'),
   loss: css('--series-loss'),
   feels: { chill: css('--feel-chill'), good: css('--feel-good'), intense: css('--feel-intense'), exhausting: css('--feel-exhausting') },
+  zone: (id) => css(`--zone-${id}`),
 };
 const LIGHT_FEELS = new Set(['chill', 'good', 'intense']); // need dark text
 
@@ -48,13 +49,26 @@ const emptyChart = (text) => `<p class="chart-empty">${escapeHtml(text)}</p>`;
 
 /** One row per partner: name, a bar for the share of matches won together, and the numbers. */
 function partnerBars(records) {
-  return `<ul class="partners">${records.map((r) => {
+  return `<ul class="bar-rows">${records.map((r) => {
     const percent = Math.round(r.ratio * 100);
     const tip = `${r.name}\n${r.win}W · ${r.loss}L${r.draw ? ` · ${r.draw}D` : ''} in ${r.played} ${r.played === 1 ? 'match' : 'matches'}`;
-    return `<li class="partner" data-tip="${escapeHtml(tip)}">
-      <span class="partner-name">${escapeHtml(r.name)}</span>
-      <span class="partner-track"><span class="partner-bar" style="width:${percent}%;background:${COLORS.win}"></span></span>
-      <span class="partner-value">${percent}% <span class="partner-count">· ${r.win} of ${r.played}</span></span>
+    return `<li class="bar-row" data-tip="${escapeHtml(tip)}">
+      <span class="bar-name">${escapeHtml(r.name)}</span>
+      <span class="bar-track"><span class="bar-fill" style="width:${percent}%;background:${COLORS.win}"></span></span>
+      <span class="bar-value">${percent}% <span class="bar-count">· ${r.win} of ${r.played}</span></span>
+    </li>`;
+  }).join('')}</ul>`;
+}
+
+/** One row per zone, easiest first: its name, a bar for its share of the time, and the minutes. */
+function zoneBars(zones, total) {
+  const most = Math.max(...zones.map((z) => z.minutes));
+  return `<ul class="bar-rows">${zones.map((z) => {
+    const share = Math.round((z.minutes / total) * 100);
+    return `<li class="bar-row" data-tip="${escapeHtml(`${z.label}\n${duration(z.minutes)} · ${share}% of the time`)}">
+      <span class="bar-name">${escapeHtml(z.label)}</span>
+      <span class="bar-track">${z.minutes ? `<span class="bar-fill" style="width:${(z.minutes / most) * 100}%;background:${COLORS.zone(z.id)}"></span>` : ''}</span>
+      <span class="bar-value">${z.minutes ? duration(z.minutes) : '–'} <span class="bar-count">· ${share}%</span></span>
     </li>`;
   }).join('')}</ul>`;
 }
@@ -181,6 +195,13 @@ function renderStats({ sport, sessions, purchases, range, today, currency }) {
         parts: feels.map((f) => ({ name: f.label, emoji: f.emoji, count: f.count, color: COLORS.feels[f.id], light: LIGHT_FEELS.has(f.id), tip: f.label })),
       })
       : emptyChart('No sessions in this range yet.')));
+  }
+
+  // only once some sessions have zones from a watch
+  const mix = hasWatch(sport) ? zoneMix(shown) : null;
+  if (mix?.sessions) {
+    const total = mix.zones.reduce((sum, z) => sum + z.minutes, 0);
+    cards.push(chartCard('Heart-rate zones', `${plural(mix.sessions, 'session')} · ${duration(total)}`, zoneBars(mix.zones, total)));
   }
 
   // rare, so only shown when there are some

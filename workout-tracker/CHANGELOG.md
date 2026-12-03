@@ -6,6 +6,7 @@
 - Clearer colors for how sessions felt
 - Cleaner charts on mobile
 - Log injuries in a session
+- Heart-rate zones for smartwatch sports
 
 ## 1.2.1
 - Sports list shows the date of your last session

@@ -1,5 +1,5 @@
 // Dashboard numbers: range filtering, totals and chart series. Pure, so testable without a page.
-import { FEELS } from './workouts.js';
+import { FEELS, ZONES } from './workouts.js';
 
 /** @typedef {import('./workouts.js').Session} Session */
 /** @typedef {import('./workouts.js').Purchase} Purchase */
@@ -160,6 +160,15 @@ export function summarize(sessions, resultKey = null, purchases = []) {
 
 export function feelMix(sessions) {
   return FEELS.map((f) => ({ ...f, count: sessions.filter((s) => s.feel === f.id).length }));
+}
+
+/** Minutes in each heart-rate zone, summed, and how many sessions logged any. */
+export function zoneMix(sessions) {
+  const logged = sessions.filter((s) => s.zones);
+  return {
+    sessions: logged.length,
+    zones: ZONES.map((z) => ({ ...z, minutes: logged.reduce((sum, s) => sum + (s.zones[z.id] ?? 0), 0) })),
+  };
 }
 
 /** The sessions with an injury, newest first. */

@@ -93,6 +93,16 @@ describe('sessions', () => {
     }
   });
 
+  test('heart-rate zones keep only the minutes entered, and only on a sport with a smartwatch', () => {
+    act(padel({ zones: { aerobic: 40, anaerobic: 12, vo2max: null, other: 5 } }));
+    act(padel({ zones: { light: '' } }));
+    act(padel({ sport: 'snowboard', minutes: 240, zones: { aerobic: 90 }, details: { venue: 'Kaimaktsalan' } }));
+    assert.deepEqual(state.sessions.map((s) => s.zones), [{ aerobic: 40, anaerobic: 12 }, null, null]);
+    for (const zones of [{ aerobic: -1 }, { vo2max: 2.5 }, { light: '10' }]) {
+      assert.throws(() => act(padel({ zones })), ActionError, JSON.stringify(zones));
+    }
+  });
+
   test('a workout keeps no minutes, feel or cost, and needs no minutes', () => {
     act({ type: 'addSession', personId, sport: 'workout', date: '2026-11-10', feel: 'intense', cost: 5, details: { focus: 'torso' } });
     const [s] = state.sessions;
