@@ -14,7 +14,7 @@ export const dayNumber = (day) => {
 export const dayString = (n) => new Date(n * DAY_MS).toISOString().slice(0, 10);
 
 /** Weeks start on Monday. */
-const weekStart = (n) => n - ((new Date(n * DAY_MS).getUTCDay() + 6) % 7);
+export const weekStart = (n) => n - ((new Date(n * DAY_MS).getUTCDay() + 6) % 7);
 
 function monthStart(day, months = 0) {
   const [y, m] = day.split('-').map(Number);

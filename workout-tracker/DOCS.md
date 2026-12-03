@@ -93,6 +93,16 @@ The **Insights** tab has short tips from your own sessions, worked out in the ad
 A tip only shows when your data backs it up, so a new sport starts with none. Basketball and snowboard have no
 Insights tab.
 
+## Year overview
+
+The chart button next to ⚙ on your sports opens the **Year overview**: all the sports you have on, together.
+
+- **Sessions**, **time**, **active weeks** (with your best run of weeks in a row) and what you **spent**.
+- **Sessions by month**, one color per sport.
+- **Highlights**: your busiest month, matches won and injuries.
+
+Earlier years show up as buttons at the top once you have sessions in them.
+
 ## Sports
 
 ### Padel

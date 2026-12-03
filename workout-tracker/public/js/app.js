@@ -1,4 +1,4 @@
-// Entry point: home → sports → dashboard screens, fed by the live server view.
+// Entry point: home → sports → dashboard (or year overview) screens, fed by the live server view.
 // The server is the source of truth; views only send actions, never mutate locally.
 import { subscribe } from './shared/api.js';
 import { $ } from './shared/dom.js';
@@ -14,6 +14,7 @@ import { createPersonSheet } from './workouts/person-sheet.js';
 import { createPurchaseSheet } from './workouts/purchase-sheet.js';
 import { createSessionSheet } from './workouts/session-sheet.js';
 import { renderSports, wireSports } from './workouts/sports-view.js';
+import { renderYear, wireYear } from './workouts/year-view.js';
 import { goBack, pushBack } from './ui/back.js';
 import { showTextWhenMissing } from './ui/emoji.js';
 import { icon } from './ui/icons.js';
@@ -32,9 +33,11 @@ let person = storage.get('workouts.person');
 let sport = null;
 let range = RANGE_IDS.includes(storage.get('workouts.range')) ? storage.get('workouts.range') : '3m';
 let tab = TABS.includes(storage.get('workouts.tab')) ? storage.get('workouts.tab') : 'stats';
-/** @type {'home' | 'sports' | 'dashboard'} */
+/** @type {number | null} the year the overview shows; null for this one */
+let year = null;
+/** @type {'home' | 'sports' | 'dashboard' | 'year'} */
 let screen = 'home';
-const DEPTH = { home: 0, sports: 1, dashboard: 2 }; // history entries per screen
+const DEPTH = { home: 0, sports: 1, dashboard: 2, year: 2 }; // history entries per screen
 
 const sportKey = () => `workouts.sport.${person}`;
 const getPerson = () => people.find((p) => p.id === person);
@@ -78,6 +81,12 @@ function openSport(id) {
   showScreen('dashboard');
 }
 
+function openYear() {
+  year = null;
+  pushBack(() => showScreen('sports'));
+  showScreen('year');
+}
+
 function forgetPerson() {
   person = null;
   storage.set('workouts.person', null);
@@ -95,6 +104,7 @@ function showScreen(name) {
   $('homeView').hidden = screen !== 'home';
   $('sportsView').hidden = screen !== 'sports';
   $('dashboardView').hidden = screen !== 'dashboard';
+  $('yearView').hidden = screen !== 'year';
   render();
   window.scrollTo(0, 0);
 }
@@ -145,6 +155,10 @@ function render() {
   const who = getPerson();
   if (!who) return;
   if (screen === 'sports') return renderSports({ person: who, sessions: mine(sessions), today });
+  if (screen === 'year') {
+    year = renderYear({ sports: sportsFor(who), sessions: mine(sessions), purchases: mine(purchases), year, today, currency });
+    return;
+  }
   const current = sportOf(sport);
   if (!current) return;
   renderDashboard({
@@ -173,6 +187,14 @@ wireSports({
   onSwitchPerson: goHome,
   onLists: () => listsSheet.open(),
   onChooseSports: () => sportsSheet.open(),
+  onYear: openYear,
+});
+wireYear({
+  onYear: (id) => {
+    year = id;
+    render();
+  },
+  onBack: () => goBack(),
 });
 wireDashboard({
   onTab: setTab,

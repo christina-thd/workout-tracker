@@ -9,6 +9,7 @@
 - Heart-rate zones for smartwatch sports
 - Insights tab with tips from your stats
 - Optional time for workouts
+- Year overview page
 
 ## 1.2.1
 - Sports list shows the date of your last session

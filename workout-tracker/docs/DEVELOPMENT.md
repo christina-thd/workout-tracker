@@ -48,11 +48,11 @@ public/                   browser (plain ES modules, no build step)
   index.html              the page (markup only)
   css/                    base.css (theme, chart colors, shared components), app.css (everything else)
   js/app.js               entry: keeps the latest view, remembers who and what you're looking at, switches the
-                          three screens (home → a user's sports → a sport's dashboard), wires the parts
+                          screens (home → a user's sports → a sport's dashboard or their year), wires the parts
   js/shared/              used by the server too: workouts.js (users, feels, limits, dates, emoji), sports.js
                           (every sport: its fields, gear and lists; scores); page only: stats.js (ranges, totals,
-                          chart series), insights.js (the Insights tab's tips, one rule each), format.js, api, dom,
-                          storage
+                          chart series), insights.js (the Insights tab's tips, one rule each), year.js (the year overview's
+                          totals), format.js, api, dom, storage
   js/ui/                  reusable pieces (as in the other add-ons): back (phone back button), sheet (bottom
                           sheets, swipe to close), emoji-picker, confirm (type "delete"), viewport, toast, icons;
                           emoji (Twemoji images, the same on every device), menu (the app's own dropdowns: a list,
@@ -64,7 +64,7 @@ public/                   browser (plain ES modules, no build step)
                           and clubs), dashboard (the tabs, and Stats: tiles and charts), charts (SVG columns, lines,
                           split bars, tooltips), session-list and gear-list (the other two tabs, by month: rows),
                           session-sheet with sport-fields (the sport's own fields: buttons, dropdowns, the score
-                          grid), purchase-sheet
+                          grid), purchase-sheet, year-view (Year overview: all sports together)
 
 test/                     node:test suites
 ```

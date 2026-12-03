@@ -96,7 +96,7 @@ body.offline .offline-badge { display: inline-flex; margin-left: auto; }
   font-weight: 600;
 }
 .person-chip .emoji-img { width: 24px; height: 24px; }
-/* a round icon button in a header: the sports' ⚙ (choose your sports) */
+/* a round icon button in a header: the sports' Year overview and ⚙ (choose your sports) */
 .icon-button {
   display: grid;
   place-items: center;
@@ -113,6 +113,7 @@ body.offline .offline-badge { display: inline-flex; margin-left: auto; }
 .icon-button:active { background: var(--surface-2); }
 @media (hover: hover) { .icon-button:hover { color: var(--ink); background: var(--surface-2); } }
 .icon-button + .person-chip { margin-left: 8px; }
+.icon-button + .icon-button { margin-left: 0; }
 .person-chip span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .person-chip:active { background: var(--surface-2); }
 @media (hover: hover) { .person-chip:hover { background: var(--surface-2); } }
@@ -195,6 +196,22 @@ body.offline .offline-badge { display: inline-flex; margin-left: auto; }
 .range-tabs { align-self: flex-start; padding: 2px; }
 .range-tabs > button { min-height: 28px; padding: 0 12px; font-size: 12.5px; }
 .range-tabs > button.selected { background: var(--surface-3); color: var(--ink); box-shadow: none; }
+
+/* ----- year overview ----- */
+
+/* many years: the buttons keep their size and the row scrolls sideways */
+.year-tabs { display: flex; max-width: 100%; overflow-x: auto; scrollbar-width: none; }
+.year-tabs::-webkit-scrollbar { display: none; }
+.year-tabs > button { flex: none; }
+
+.year-view { display: flex; flex-direction: column; gap: 16px; padding-top: 6px; }
+.year-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (min-width: 640px) { .year-tiles { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.highlights { display: flex; flex-direction: column; margin: 0; }
+.highlights > div { display: flex; justify-content: space-between; gap: 12px; padding: 10px 2px; }
+.highlights > div + div { border-top: 1px solid var(--line); }
+.highlights dt { color: var(--muted); font-size: 13.5px; }
+.highlights dd { margin: 0; font-size: 14px; font-weight: 600; text-align: right; }
 
 /* ----- stat tiles ----- */
 

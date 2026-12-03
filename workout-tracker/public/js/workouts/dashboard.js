@@ -6,7 +6,7 @@ import { bucketize, feelMix, heartRates, injured, inRange, partnerRecords, RANGE
 import { INJURY_EMOJI } from '../shared/workouts.js';
 import { emoji, sportIcon } from '../ui/emoji.js';
 import { icon } from '../ui/icons.js';
-import { columnChart, legend, lineChart, splitBar, wireTooltips } from './charts.js';
+import { chartCard, chartWidth, columnChart, emptyChart, legend, lineChart, splitBar, tile, wireTooltips } from './charts.js';
 import { renderGear } from './gear-list.js';
 import { renderInsights } from './insights-view.js';
 import { renderSessions, sessionTitle } from './session-list.js';
@@ -39,17 +39,6 @@ const COLORS = {
   zone: (id) => css(`--zone-${id}`),
 };
 const LIGHT_FEELS = new Set(['chill', 'good', 'intense']); // need dark text
-
-function tile(label, iconName, value, sub) {
-  return `<div class="tile"><span class="tile-label">${icon(iconName)}${escapeHtml(label)}</span>
-    <span class="tile-value">${escapeHtml(value)}</span><span class="tile-sub">${escapeHtml(sub)}</span></div>`;
-}
-
-function chartCard(title, sub, body) {
-  return `<article class="chart"><div class="chart-head"><h3 class="chart-title">${escapeHtml(title)}</h3>
-    <span class="chart-sub">${escapeHtml(sub)}</span></div><div class="chart-plot">${body}</div></article>`;
-}
-const emptyChart = (text) => `<p class="chart-empty">${escapeHtml(text)}</p>`;
 
 /** One row per partner: name, a bar for the share of matches won together, and the numbers. */
 function partnerBars(records) {
@@ -150,8 +139,7 @@ function renderStats({ sport, sessions, purchases, range, today, currency }) {
 
   // ----- charts -----
   const charts = $('charts');
-  const columns = matchMedia('(min-width: 900px)').matches ? 2 : 1;
-  const width = Math.max(240, Math.floor((charts.clientWidth - (columns - 1) * 12) / columns) - 30);
+  const width = chartWidth(charts);
   const buckets = bucketize(shown, range, today, bought);
   const cards = [];
 

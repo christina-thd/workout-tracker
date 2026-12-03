@@ -1,6 +1,26 @@
 // Dashboard SVG charts, drawn at display size so text stays the same size on any screen.
 import { $, escapeHtml } from '../shared/dom.js';
 import { emoji } from '../ui/emoji.js';
+import { icon } from '../ui/icons.js';
+
+/** A stat tile: label with an icon, a big value, and a small line under it. */
+export function tile(label, iconName, value, sub) {
+  return `<div class="tile"><span class="tile-label">${icon(iconName)}${escapeHtml(label)}</span>
+    <span class="tile-value">${escapeHtml(value)}</span><span class="tile-sub">${escapeHtml(sub)}</span></div>`;
+}
+
+/** A chart card: title, a short line on the right, then the chart (HTML). */
+export function chartCard(title, sub, body) {
+  return `<article class="chart"><div class="chart-head"><h3 class="chart-title">${escapeHtml(title)}</h3>
+    <span class="chart-sub">${escapeHtml(sub)}</span></div><div class="chart-plot">${body}</div></article>`;
+}
+export const emptyChart = (text) => `<p class="chart-empty">${escapeHtml(text)}</p>`;
+
+/** The width to draw a chart at, for one card in `container` (two columns on wide screens). */
+export function chartWidth(container) {
+  const columns = matchMedia('(min-width: 900px)').matches ? 2 : 1;
+  return Math.max(240, Math.floor((container.clientWidth - (columns - 1) * 12) / columns) - 30);
+}
 
 const PAD = { top: 20, right: 6, bottom: 22, left: 36 };
 
