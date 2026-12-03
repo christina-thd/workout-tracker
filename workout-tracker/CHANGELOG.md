@@ -1,5 +1,8 @@
 # Changelog
 
+## 2.0.2
+- Fields stay in view while typing
+
 ## 2.0.1
 - Smartwatch fields scroll into view when opened
 - Bottom bar for sports, year and settings

@@ -196,6 +196,7 @@ svg.icon-filled { fill: currentColor; stroke: none; }
 .layer.open .sheet { transform: none; }
 
 .sheet.dragging { transition: none; }
+.sheet :is(input, textarea) { scroll-margin-block: 16px; }
 [data-drag] { touch-action: none; }
 
 /* On a wide screen sheets are centered dialogs instead of rising from the bottom edge. */

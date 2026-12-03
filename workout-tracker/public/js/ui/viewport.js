@@ -1,6 +1,17 @@
-// Mirrors the visual viewport into CSS variables so sheets sit above the on-screen keyboard.
+// Mirrors the visual viewport into CSS variables so sheets sit above the on-screen keyboard, and keeps the field
+// being typed in on screen.
+
+const TYPING = 'input:not([type=checkbox], [type=radio], [type=range]), textarea';
+
+/** Scrolls the focused text field back into view: after the keyboard resizes the sheet, or when typing. */
+function revealField() {
+  const field = document.activeElement;
+  if (field instanceof HTMLElement && field.matches(TYPING)) field.scrollIntoView({ block: 'nearest' });
+}
 
 export function trackVisibleViewport() {
+  document.addEventListener('input', revealField);
+
   const viewport = window.visualViewport;
   if (!viewport) return;
   const root = document.documentElement.style;
@@ -21,7 +32,10 @@ export function trackVisibleViewport() {
     root.setProperty('--viewport-gap', `${missing()}px`);
   }
 
-  viewport.addEventListener('resize', update);
+  viewport.addEventListener('resize', () => {
+    update();
+    requestAnimationFrame(revealField); // once the sheet has its new height
+  });
   viewport.addEventListener('scroll', update); // iOS pans the page when the keyboard opens
   window.addEventListener('resize', update);
   update();
