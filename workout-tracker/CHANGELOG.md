@@ -1,5 +1,8 @@
 # Changelog
 
+## 2.0.0
+- Sessions open as a summary, with an Edit button
+
 ## 1.2.1
 - Sports list shows the date of your last session
 - Easier number pad for scores

@@ -15,14 +15,14 @@ function optionOf(sport, session, key) {
   return field?.kind === 'choice' ? field.options.find((o) => o.id === session.details[key]) ?? null : null;
 }
 
-/** e.g. "Match with Alex"; falls back to the sport name. */
+/** e.g. "Match w/ Alex"; falls back to the sport name. */
 export function sessionTitle(sport, session) {
   const first = sport.fields[0];
   const type = first?.kind === 'choice' ? optionOf(sport, session, first.key) : null;
   const name = type ? type.label : sport.name;
   const partner = partnerField(sport);
   const teammate = partner && fieldShows(partner, session.details) ? session.details[partner.key] : null;
-  return teammate ? `${name} with ${teammate}` : name;
+  return teammate ? `${name} w/ ${teammate}` : name;
 }
 
 /** How it felt; for a sport that doesn't track that, its first choice (a workout's focus), else the sport. */

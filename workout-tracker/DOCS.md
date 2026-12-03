@@ -48,8 +48,8 @@ and minutes are needed.
 
 Closing a session (or a purchase) with changes you haven't saved asks first: **Keep editing** or **Discard**.
 
-Tap a session on the **Sessions** tab to change it, or delete it: tap **Delete**, then **Tap again to delete** within
-a few seconds (so it can't happen by accident). The message at the bottom still offers **Undo** for a few seconds.
+Tap a session on the **Sessions** tab to see all of it. **Edit** at the top lets you change it, or delete it: tap
+**Delete**, then **Tap again to delete** within a few seconds (so it can't happen by accident). The message at the bottom still offers **Undo** for a few seconds.
 Purchases, and names on your lists (× then **Remove?**), work the same way.
 
 ## Players, clubs and places

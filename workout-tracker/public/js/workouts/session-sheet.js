@@ -11,6 +11,7 @@ import { createSheet } from '../ui/sheet.js';
 import { tapTwice } from '../ui/tap-twice.js';
 import { toast, toastError } from '../ui/toast.js';
 import { createSportFields } from './sport-fields.js';
+import { sessionViewHtml } from './session-view.js';
 
 /** @typedef {import('../shared/workouts.js').Person} Person */
 /** @typedef {import('../shared/workouts.js').Session} Session */
@@ -199,6 +200,25 @@ export function createSessionSheet({ getPeople, getSessions, getCurrency }) {
     }
   }
 
+  // ----- viewing: a saved session opens read-only, Edit shows the form -----
+
+  function setViewing(on) {
+    $('sessionView').hidden = !on;
+    form.hidden = on;
+    $('sessionEdit').hidden = !on;
+  }
+
+  function renderView(today = localDate()) {
+    const session = getSessions().find((s) => s.id === sessionId);
+    if (session) $('sessionView').innerHTML = sessionViewHtml({ sport, session, today, currency: getCurrency() });
+  }
+
+  $('sessionEdit').innerHTML = `${icon('edit')}<span>Edit</span>`;
+  $('sessionEdit').addEventListener('click', () => {
+    setViewing(false);
+    form.scrollTop = 0;
+  });
+
   // ----- opening -----
 
   /** Prefills `remember` fields from the person's last session of this sport. */
@@ -252,15 +272,20 @@ export function createSessionSheet({ getPeople, getSessions, getCurrency }) {
       renderDurations();
       renderFeels();
       fields.open(sport, session ? session.details : startFrom(last));
+      setViewing(Boolean(session));
+      if (session) renderView(today);
       sheet.open();
       opened = draft();
     },
 
-    /** It may have been deleted on another device. */
+    /** It may have been changed or deleted on another device. */
     refresh() {
-      if (sheet.isOpen && sessionId && !getSessions().some((s) => s.id === sessionId)) {
+      if (!sheet.isOpen || !sessionId) return;
+      if (!getSessions().some((s) => s.id === sessionId)) {
         sessionId = null;
         sheet.close({ force: true });
+      } else if (!$('sessionView').hidden) {
+        renderView();
       }
     },
   };
