@@ -116,7 +116,12 @@ export function createSessionSheet({ getPeople, getSessions, getCurrency }) {
     $('watchToggle').setAttribute('aria-expanded', String(open));
   }
   $('watchToggle').innerHTML = `${icon('watch')}<span>Smartwatch</span><span class="chevron">${icon('chevron')}</span>`;
-  $('watchToggle').addEventListener('click', () => setWatchOpen($('watchFields').hidden));
+  $('watchToggle').addEventListener('click', () => {
+    const open = $('watchFields').hidden;
+    setWatchOpen(open);
+    // they open at the bottom of the sheet: bring them, zones and all, into view
+    if (open) $('watchFields').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  });
 
   // ----- injury: rarely logged, so folded away -----
 

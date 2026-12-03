@@ -717,7 +717,7 @@ input[type="date"].text-input { min-width: 0; -webkit-appearance: none; appearan
 .fold-toggle svg.icon { width: 16px; height: 16px; }
 .fold-toggle .chevron { transition: transform 200ms var(--ease); }
 .fold-toggle[aria-expanded="true"] .chevron { transform: rotate(180deg); }
-.watch-fields { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.watch-fields { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; scroll-margin-bottom: 20px; }
 .zone-fields { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; margin-top: 4px; }
 .zone-fields .settings-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 11px; }
 .zone-fields .text-input { padding-left: 0; padding-right: 0; text-align: center; }

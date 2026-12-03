@@ -1,5 +1,8 @@
 # Changelog
 
+## 2.0.1
+- Smartwatch fields scroll into view when opened
+
 ## 2.0.0
 - Sessions open as a summary, with an Edit button
 - Better layout on PC
