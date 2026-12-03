@@ -130,7 +130,7 @@ your doubles matches.
 
 ### Basketball
 
-Kept simple: no score, club or partner. A basketball session also has:
+Kept simple: no score, club, partner or cost, and no Gear tab. A basketball session also has:
 
 | Field | |
 |-------|-|
@@ -139,8 +139,6 @@ Kept simple: no score, club or partner. A basketball session also has:
 | **Court** | indoor or outdoor (remembered from your last session) |
 
 **Stats.** Your games add the **Win rate** tile and the **Results** card.
-
-**Gear kinds:** ball, shoes, clothing, bag, lessons, other.
 
 ### Snowboard
 

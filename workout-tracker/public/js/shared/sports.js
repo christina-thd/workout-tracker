@@ -133,6 +133,7 @@ export const SPORTS = Object.freeze([
     id: 'basketball',
     name: 'Basketball',
     emoji: '🏀',
+    tracks: { cost: false },
     fields: [
       {
         key: 'type', label: 'Session', kind: 'choice', default: 'practice',
@@ -150,14 +151,7 @@ export const SPORTS = Object.freeze([
       },
       COURT,
     ],
-    gear: [
-      { id: 'ball', label: 'Ball' },
-      { id: 'shoes', label: 'Shoes' },
-      { id: 'clothing', label: 'Clothing' },
-      { id: 'bag', label: 'Bag' },
-      { id: 'lessons', label: 'Lessons' },
-      { id: 'other', label: 'Other' },
-    ],
+    gear: [],
   },
   {
     id: 'snowboard',

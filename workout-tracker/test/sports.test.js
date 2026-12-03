@@ -44,6 +44,8 @@ test('basketball is practice unless it is a game; only a game has a result, and 
   assert.deepEqual(cleanDetails(basketball, { type: 'game', result: 'loss' }), { type: 'game', result: 'loss' });
   assert.throws(() => cleanDetails(basketball, { type: 'game', result: 'draw' }));
   assert.equal(partnerField(basketball), null);
+  assert.equal(tracks(basketball, 'cost'), false);
+  assert.equal(basketball.gear.length, 0);
 });
 
 test('snowboard: just the place, and no smartwatch', () => {
