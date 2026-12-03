@@ -7,7 +7,6 @@ A Home Assistant add-on for logging workouts and sports, for everyone in the hou
   <img src="images/stats.jpg" alt="Padel stats: sessions, time played, spending, win rate, heart rate and streak" width="180">
   <img src="images/sessions.jpg" alt="Padel sessions by month, with scores and results" width="180">
   <img src="images/gear.jpg" alt="Padel gear and what it cost" width="180">
-  <img src="images/year.jpg" alt="Year overview: sessions by month for every sport, with highlights" width="180">
 </p>
 
 - **Users:** everyone has their own sessions, gear and stats
