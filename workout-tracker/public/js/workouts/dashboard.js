@@ -32,7 +32,7 @@ const COLORS = {
   loss: css('--series-loss'),
   feels: { chill: css('--feel-chill'), good: css('--feel-good'), intense: css('--feel-intense'), exhausting: css('--feel-exhausting') },
 };
-const LIGHT_FEELS = new Set(['intense', 'exhausting']); // need dark text
+const LIGHT_FEELS = new Set(['chill', 'good', 'intense']); // need dark text
 
 function tile(label, iconName, value, sub) {
   return `<div class="tile"><span class="tile-label">${icon(iconName)}${escapeHtml(label)}</span>

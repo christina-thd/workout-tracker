@@ -3,6 +3,7 @@
 ## 2.0.0
 - Sessions open as a summary, with an Edit button
 - Better layout on PC
+- Clearer colors for how sessions felt
 
 ## 1.2.1
 - Sports list shows the date of your last session

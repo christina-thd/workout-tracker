@@ -31,11 +31,12 @@
   --series-4: #9085e9;
   --series-loss: #e66767;
   --series-neutral: #4a5263;
-  /* feel ramp: lighter = more intense on the dark surface */
-  --feel-chill: #184f95;
-  --feel-good: #2a78d6;
-  --feel-intense: #5598e7;
-  --feel-exhausting: #9ec5f4;
+  /* feel: a heat scale, calm yellow to exhausting red (validated: monotone lightness, neighbours apart in
+     normal and colour-blind vision) */
+  --feel-chill: #f5e5a8;
+  --feel-good: #fea92f;
+  --feel-intense: #ed6b42;
+  --feel-exhausting: #c92035;
   --grid: #232a38;
   --axis: #343c4d;
 
