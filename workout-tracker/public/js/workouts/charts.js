@@ -14,6 +14,18 @@ export function niceMax(max) {
 
 const r1 = (n) => Math.round(n * 10) / 10;
 
+/** Width of a split bar's label as drawn (12px bold), to know what fits a part. */
+const measure = (() => {
+  let ctx = null;
+  return (text) => {
+    ctx ??= document.createElement('canvas').getContext('2d');
+    ctx.font = `700 12px ${getComputedStyle(document.body).fontFamily}`;
+    return ctx.measureText(text).width;
+  };
+})();
+const SPLIT_PAD = 10; // .split-part's padding, both sides
+const SPLIT_EMOJI = 20; // emoji and its gap (.split-part .emoji-img)
+
 /** Rounded top, square bottom. */
 function columnPath(x, base, w, h) {
   const r = Math.min(4, h, w / 2);
@@ -128,23 +140,24 @@ export function lineChart({ width, height = 180, points, series }) {
 
 /**
  * Horizontal parts-of-a-whole bar with a legend.
- * @param {{ width: number, parts: { name: string, emoji?: string, count: number, color: string, light?: boolean,
+ * @param {{ parts: { name: string, emoji?: string, count: number, color: string, light?: boolean,
  *   tip: string }[] }} options
  *   light: light fill, so the text on it is dark
  */
-export function splitBar({ width, parts }) {
+export function splitBar({ parts }) {
   const total = parts.reduce((sum, p) => sum + p.count, 0);
   const shown = parts.filter((p) => p.count > 0);
-  const gaps = (shown.length - 1) * 2;
   const blocks = shown.map((p) => {
     const share = Math.round((p.count / total) * 100);
     const text = `${share}%`;
-    const fits = ((width - gaps) * p.count) / total >= text.length * 7.5 + 14;
-    return `<div class="split-part ${p.light ? 'light-fill' : 'dark-fill'}" style="flex-grow:${p.count};background:${p.color}"
-      data-tip="${escapeHtml(`${p.tip}\n${p.count} of ${total} · ${share}%`)}">${fits ? text : ''}</div>`;
+    // every part is at least wide enough for its emoji and share, even a thin one
+    const minWidth = Math.ceil(measure(text)) + SPLIT_PAD + (p.emoji ? SPLIT_EMOJI : 0);
+    const content = (p.emoji ? emoji(p.emoji) : '') + text;
+    return `<div class="split-part ${p.light ? 'light-fill' : 'dark-fill'}" style="flex:${p.count} 1 0;min-width:${minWidth}px;background:${p.color}"
+      data-tip="${escapeHtml(`${p.tip}\n${p.count} of ${total} · ${share}%`)}">${content}</div>`;
   }).join('');
   const legend = parts.map((p) =>
-    `<li><span class="swatch" style="background:${p.color}"></span>${p.emoji ? emoji(p.emoji) : ''}${escapeHtml(p.name)} <span class="count">${p.count}</span></li>`).join('');
+    `<li><span class="swatch" style="background:${p.color}"></span>${escapeHtml(p.name)} <span class="count">${p.count}</span></li>`).join('');
   return `<div class="split" role="img" aria-label="${escapeHtml(parts.map((p) => `${p.name}: ${p.count}`).join(', '))}">${blocks}</div>
     <ul class="legend">${legend}</ul>`;
 }

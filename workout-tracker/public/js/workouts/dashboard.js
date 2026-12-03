@@ -165,7 +165,6 @@ function renderStats({ sport, sessions, purchases, range, today, currency }) {
     const feels = feelMix(shown);
     cards.push(chartCard('How it felt', plural(sum.count, 'session'), sum.count
       ? splitBar({
-        width,
         parts: feels.map((f) => ({ name: f.label, emoji: f.emoji, count: f.count, color: COLORS.feels[f.id], light: LIGHT_FEELS.has(f.id), tip: f.label })),
       })
       : emptyChart('No sessions in this range yet.')));
@@ -178,7 +177,6 @@ function renderStats({ sport, sessions, purchases, range, today, currency }) {
       .filter(Boolean);
     cards.push(chartCard('Results', sum.played ? `${sum.winRate}% won` : '', sum.played
       ? splitBar({
-        width,
         parts: outcomes.map((o) => ({ name: o.label, count: sum.results[o.id], color: COLORS[o.id], tip: o.label })),
       })
       : emptyChart('Add your results to see how you do.')));

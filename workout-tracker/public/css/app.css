@@ -239,8 +239,8 @@ body.offline .offline-badge { display: inline-flex; margin-left: auto; }
 .chart svg .baseline { stroke: var(--axis); stroke-width: 1; }
 .chart svg .hit { fill: transparent; cursor: default; }
 .chart svg .hit:hover + .bar, .chart svg .bar.active { filter: brightness(1.18); }
-.legend { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 10px 0 0; padding: 0; list-style: none; color: var(--muted); font-size: 12px; }
-.legend li { display: inline-flex; align-items: center; gap: 6px; }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 12px; margin: 10px 0 0; padding: 0; list-style: none; color: var(--muted); font-size: 12px; }
+.legend li { display: inline-flex; align-items: center; gap: 5px; }
 .swatch { width: 10px; height: 10px; flex: none; border-radius: 3px; }
 .swatch.line { width: 14px; height: 3px; border-radius: 2px; }
 
@@ -249,7 +249,7 @@ body.offline .offline-badge { display: inline-flex; margin-left: auto; }
   display: flex;
   align-items: center;
   min-width: 0;
-  padding: 0 7px;
+  padding: 0 5px; /* SPLIT_PAD in charts.js */
   border-radius: 4px;
   font-size: 12px;
   font-weight: 700;
@@ -259,6 +259,8 @@ body.offline .offline-badge { display: inline-flex; margin-left: auto; }
 .split-part.light-fill { color: #0b0b0b; }
 .split-part.dark-fill { color: #ffffff; }
 .legend .count { color: var(--faint); }
+.split-part { gap: 5px; }
+.split-part .emoji-img { width: 15px; height: 15px; flex: none; }
 
 /* "Discard changes?" (js/ui/discard.js): centered, above the sheets */
 .dialog-layer {
